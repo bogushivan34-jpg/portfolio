@@ -8,9 +8,6 @@ type Status = "idle" | "sending" | "sent" | "failed" | "limited";
 
 const empty = { name: "", contact: "", profession: "", message: "", website: "" };
 
-const fieldClass =
-  "mt-1.5 w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[16px] text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
-
 export default function ContactForm({ lang }: { lang: Lang }) {
   const [status, setStatus] = useState<Status>("idle");
   const [values, setValues] = useState(empty);
@@ -45,49 +42,47 @@ export default function ContactForm({ lang }: { lang: Lang }) {
 
   if (status === "sent") {
     return (
-      <div className="rounded-2xl bg-white p-6 text-body sm:p-8" role="status">
-        <p className="text-[22px] font-semibold text-ink">{t.sentTitle[lang]}</p>
-        <p className="mt-3">{t.sentText[lang]}</p>
-        <button
-          type="button"
-          className="link mt-6"
-          onClick={() => {
-            setValues(empty);
-            setNeeds([]);
-            setConsent(false);
-            setStatus("idle");
-          }}
-        >
-          {t.sendAnother[lang]}
-        </button>
+      <div className="bare-form" role="status">
+        <p style={{ margin: 0, fontWeight: 500 }}>{t.sentTitle[lang]}</p>
+        <p className="note">{t.sentText[lang]}</p>
+        <div>
+          <button
+            type="button"
+            className="bare-option"
+            onClick={() => {
+              setValues(empty);
+              setNeeds([]);
+              setConsent(false);
+              setStatus("idle");
+            }}
+          >
+            {t.sendAnother[lang]}
+          </button>
+        </div>
       </div>
     );
   }
 
   if (status === "failed" || status === "limited") {
     return (
-      <div className="rounded-2xl bg-white p-6 text-body sm:p-8" role="alert">
-        <p className="text-[22px] font-semibold text-ink">{t.failTitle[lang]}</p>
-        <p className="mt-3">{status === "limited" ? t.rateLimited[lang] : t.failText[lang]}</p>
-        <pre className="mt-5 whitespace-pre-wrap rounded-lg bg-paper p-4 font-sans text-[15px] leading-[1.55] text-ink">
-          {plainText}
-        </pre>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div className="bare-form" role="alert">
+        <p style={{ margin: 0, fontWeight: 500 }}>{t.failTitle[lang]}</p>
+        <p className="note">{status === "limited" ? t.rateLimited[lang] : t.failText[lang]}</p>
+        <pre className="bare-pre">{plainText}</pre>
+        <div className="bare-actions">
           <a
             href={`${profile.telegramUrl}?text=${encodeURIComponent(plainText)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn"
           >
-            {t.viaTelegram[lang]}
+            {t.viaTelegram[lang]} ↗
           </a>
           <a
             href={`mailto:${profile.email}?subject=${encodeURIComponent(t.mailSubject[lang])}&body=${encodeURIComponent(plainText)}`}
-            className="link"
           >
             {t.viaEmail[lang]}
           </a>
-          <button type="button" onClick={() => setStatus("idle")} className="text-[15px] text-muted hover:text-ink">
+          <button type="button" onClick={() => setStatus("idle")} className="bare-option">
             {t.back[lang]}
           </button>
         </div>
@@ -96,34 +91,45 @@ export default function ContactForm({ lang }: { lang: Lang }) {
   }
 
   return (
-    <form onSubmit={submit} className="rounded-2xl bg-white p-6 text-body sm:p-8">
-      <p className="text-[22px] font-semibold text-ink">{t.title[lang]}</p>
-
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
-        <label className="block text-[15px] font-medium text-ink">
-          {t.name[lang]} <span className="text-accent" aria-hidden="true">*</span>
-          <input required maxLength={120} autoComplete="name" value={values.name} onChange={set("name")} className={fieldClass} />
+    <form onSubmit={submit} className="bare-form">
+      <div className="bare-form-grid">
+        <label className="bare-field-label">
+          {t.name[lang]} *
+          <input
+            required
+            maxLength={120}
+            autoComplete="name"
+            value={values.name}
+            onChange={set("name")}
+            className="bare-input"
+          />
         </label>
-        <label className="block text-[15px] font-medium text-ink">
-          {t.contact[lang]} <span className="text-accent" aria-hidden="true">*</span>
-          <input required maxLength={120} value={values.contact} onChange={set("contact")} className={fieldClass} />
+        <label className="bare-field-label">
+          {t.contact[lang]} *
+          <input
+            required
+            maxLength={120}
+            value={values.contact}
+            onChange={set("contact")}
+            className="bare-input"
+          />
         </label>
       </div>
 
-      <label className="mt-5 block text-[15px] font-medium text-ink">
+      <label className="bare-field-label">
         {t.profession[lang]}
         <input
           maxLength={120}
           placeholder={t.professionHint[lang]}
           value={values.profession}
           onChange={set("profession")}
-          className={fieldClass}
+          className="bare-input"
         />
       </label>
 
-      <fieldset className="mt-5">
-        <legend className="text-[15px] font-medium text-ink">{t.needsLabel[lang]}</legend>
-        <div className="mt-2 flex flex-wrap gap-2">
+      <fieldset className="bare-fieldset">
+        <legend>{t.needsLabel[lang]}</legend>
+        <div className="bare-options">
           {t.needs.map((n) => {
             const on = needs.includes(n.id);
             return (
@@ -132,9 +138,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
                 type="button"
                 aria-pressed={on}
                 onClick={() => toggleNeed(n.id)}
-                className={`rounded-full border px-3.5 py-1.5 text-[15px] transition-colors ${
-                  on ? "border-accent bg-accentSoft text-accent" : "border-line text-body hover:border-muted"
-                }`}
+                className="bare-option"
               >
                 {n.label[lang]}
               </button>
@@ -143,7 +147,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
         </div>
       </fieldset>
 
-      <label className="mt-5 block text-[15px] font-medium text-ink">
+      <label className="bare-field-label">
         {t.message[lang]}
         <textarea
           rows={4}
@@ -151,7 +155,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
           placeholder={t.messageHint[lang]}
           value={values.message}
           onChange={set("message")}
-          className={`${fieldClass} resize-y`}
+          className="bare-input resize-y"
         />
       </label>
 
@@ -167,32 +171,33 @@ export default function ContactForm({ lang }: { lang: Lang }) {
         aria-hidden="true"
       />
 
-      <label className="mt-5 flex cursor-pointer items-start gap-3 text-[14px] leading-[1.5]">
+      <label className="bare-consent">
         <input
           type="checkbox"
           required
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-[3px] h-4 w-4 shrink-0 accent-[#1d5a43]"
         />
         <span>
           {t.consentBefore[lang]}
-          <a href="/consent" target="_blank" className="underline underline-offset-2 hover:text-ink">
+          <a href="/consent" target="_blank" rel="noopener noreferrer">
             {t.consentLink[lang]}
           </a>
           {t.consentMiddle[lang]}
-          <a href="/privacy" target="_blank" className="underline underline-offset-2 hover:text-ink">
+          <a href="/privacy" target="_blank" rel="noopener noreferrer">
             {t.privacyLink[lang]}
           </a>
           {t.consentAfter[lang]}
         </span>
       </label>
 
-      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <button type="submit" disabled={status === "sending"} className="btn disabled:opacity-60">
+      <div className="bare-actions">
+        <button type="submit" disabled={status === "sending"} className="bare-submit">
           {status === "sending" ? t.sending[lang] : t.submit[lang]}
         </button>
-        <span className="text-[14px] text-muted">{t.replyNote[lang]} · <span className="text-accent">*</span> {t.required[lang]}</span>
+        <span className="bare-note">
+          {t.replyNote[lang]} · * {t.required[lang]}
+        </span>
       </div>
     </form>
   );

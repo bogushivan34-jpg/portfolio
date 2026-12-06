@@ -27,7 +27,7 @@ const event = (data = {}) => ({
 	data: { email_id: "em_1", from: "anna@example.com", to: ["pr@ivanbogush.ru"], cc: [], received_for: [], subject: "Сайт", ...data },
 });
 
-function deliver(payload, { secret, ts = Math.floor(Date.now() / 1000) } = {}) {
+function deliver(payload, { secret, ts = Math.floor(Date.now() / 1000), envOverrides = {} } = {}) {
 	const body = JSON.stringify(payload);
 	return worker.fetch(
 		new Request("https://w.example/inbound", {
@@ -35,7 +35,7 @@ function deliver(payload, { secret, ts = Math.floor(Date.now() / 1000) } = {}) {
 			headers: { "svix-id": "msg_1", "svix-timestamp": String(ts), "svix-signature": sign("msg_1", ts, body, secret) },
 			body,
 		}),
-		env,
+		{ ...env, ...envOverrides },
 	);
 }
 
@@ -92,6 +92,15 @@ test("refuses a bad or stale signature", async () => {
 	assert.equal((await deliver(event(), { secret: Buffer.from("wrong") })).status, 401);
 	assert.equal((await deliver(event(), { ts: Math.floor(Date.now() / 1000) - 3600 })).status, 401);
 	assert.equal(calls.length, 0);
+});
+
+test("forwards mail for any address when FORWARD_FOR is empty", async () => {
+	const res = await deliver(event({ to: ["legal@ivanbogush.ru"] }), { envOverrides: { FORWARD_FOR: "" } });
+	assert.equal(res.status, 200);
+	const { body } = sentMail();
+	assert.deepEqual(body.to, ["me@example.org"]);
+	assert.equal(body.from, "Анна Петрова <pr@ivanbogush.ru>");
+	assert.equal(body.reply_to, "anna@example.com");
 });
 
 test("skips mail for other addresses and its own copies", async () => {

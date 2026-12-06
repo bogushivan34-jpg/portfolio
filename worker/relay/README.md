@@ -11,7 +11,7 @@ a preview.
 Until 2026-11-26 the site was on GitHub Pages and only the form came through here, as `form.ivanbogush.ru`. The
 script now serves ivanbogush.ru in its place.
 
-It runs on the same server as the trouvere.ru relay (45.136.228.66, `trouvere-backend/relay`), as its own file:
+It runs on the same server as the trouvere.ru relay (45.15.153.234, `trouvere-backend/relay`), as its own file:
 
 | File on the server | What it is |
 |---|---|
@@ -24,8 +24,8 @@ Trouvère's setup.sh writes that import line too, so rerunning either script kee
 ## Set it up, or change it
 
 ```bash
-scp worker/relay/setup.sh root@45.136.228.66:portfolio-relay.sh
-ssh -t root@45.136.228.66 sh portfolio-relay.sh
+scp worker/relay/setup.sh root@45.15.153.234:portfolio-relay.sh
+ssh -t root@45.15.153.234 sh portfolio-relay.sh
 ```
 
 Enter keeps the server's key (the first run makes one). The script writes the two files, adds the import line if
@@ -38,13 +38,13 @@ trouvere.ru doesn't drop a request. If Caddy rejects the config, it puts the old
 
 It lists whatever is left. Usually that's:
 
-1. **DNS at reg.ru:** one A record `@` → 45.136.228.66 in place of GitHub Pages' four (185.199.108–111.153), no AAAA
+1. **DNS at reg.ru:** one A record `@` → 45.15.153.234 in place of GitHub Pages' four (185.199.108–111.153), no AAAA
    records, and no `form` record any more. Leave the MX and TXT records alone: they're the mail's (Resend). Caddy
    gets the certificate by itself once the domain points there; run the script again to see every check pass.
 2. **The Worker's secret**, from `worker/` (the key never shows on screen):
 
    ```bash
-   ssh root@45.136.228.66 cat /etc/caddy/portfolio-relay.key | npx wrangler secret put RELAY_KEY
+   ssh root@45.15.153.234 cat /etc/caddy/portfolio-relay.key | npx wrangler secret put RELAY_KEY
    ```
 
 ## What the relay does to each request

@@ -11,14 +11,14 @@ export function generateStaticParams() {
 
 /*
  * The link is sent to the client in a message, where it unfurls into a card: "Иван Богуш" (whose site it is), the
- * work's title with the client's name, the intro's line to them, and their site's first screen. A bare link with
- * a random id looked like phishing (Ivan, 17 November 2026); the id is their name too (scripts/add-work.mjs).
+ * work's title with the client's name, and their site's first screen. A bare link with a random id looked like
+ * phishing (Ivan, 17 November 2026); the id is their name too (scripts/add-work.mjs).
  */
 export function generateMetadata({ params }: { params: { id: string } }): Metadata {
   const work = works.find((w) => w.id === params.id);
   if (!work) return { title: "Превью", robots: { index: false, follow: false } };
   const title = work.title.ru;
-  const description = work.intro?.text ?? "Набросок сайта от Ивана Богуша";
+  const description = "Набросок сайта от Ивана Богуша";
   const card = cardFor(work.id, title) ?? siteCard;
   return {
     title: `${title} · превью`,

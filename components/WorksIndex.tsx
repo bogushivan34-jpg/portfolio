@@ -14,19 +14,12 @@ export interface IndexEntry {
   story: boolean;
   pricing: boolean;
   placeholders: boolean;
-  /** opens on an intro screen, which this browser skips after the first visit */
-  intro: boolean;
 }
 
-/** where this browser keeps the token once it has opened the list (the previews read it too: lib/track.ts) */
 const STORAGE_KEY = WORKS_TOKEN_KEY;
-
-const fieldClass =
-  "mt-1.5 w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[16px] text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
 
 const bytes = (b64: string) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
 
-/** The list, if the token is right; null if it isn't. */
 async function unlock(locked: Locked, token: string): Promise<IndexEntry[] | null> {
   try {
     const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(token), "PBKDF2", false, ["deriveKey"]);
@@ -40,7 +33,7 @@ async function unlock(locked: Locked, token: string): Promise<IndexEntry[] | nul
     const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(locked.iv) }, key, bytes(locked.data));
     return JSON.parse(new TextDecoder().decode(plain)) as IndexEntry[];
   } catch {
-    return null; // a wrong token fails the authentication tag
+    return null;
   }
 }
 
@@ -56,17 +49,13 @@ const writeToken = (token: string | null) => {
     if (token) localStorage.setItem(STORAGE_KEY, token);
     else localStorage.removeItem(STORAGE_KEY);
   } catch {
-    /* private mode: the token is asked for again next time */
+    /* private mode */
   }
 };
 
 const formatDate = (iso: string) =>
   new Date(`${iso}T00:00:00`).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" });
 
-/*
- * The list of every client preview, behind a token. The token is asked for once; after it opens the list, this
- * browser keeps it (localStorage) until "forget" is pressed.
- */
 export default function WorksIndex({ locked }: { locked: Locked | null }) {
   const [state, setState] = useState<"checking" | "locked" | "open">("checking");
   const [entries, setEntries] = useState<IndexEntry[]>([]);
@@ -78,12 +67,9 @@ export default function WorksIndex({ locked }: { locked: Locked | null }) {
   const open = (list: IndexEntry[]) => {
     setEntries([...list].sort((a, b) => b.updated.localeCompare(a.updated) || b.published.localeCompare(a.published)));
     setState("open");
-    // the token opened the list, so this is Ivan's browser: its «Показать» on a preview is never reported, even
-    // after "forget"
     markOwnBrowser();
   };
 
-  // a token kept from before opens the list straight away; one that no longer fits is dropped
   useEffect(() => {
     if (!locked) return setState("locked");
     const saved = readToken();
@@ -123,118 +109,115 @@ export default function WorksIndex({ locked }: { locked: Locked | null }) {
       setCopied(id);
       setTimeout(() => setCopied((c) => (c === id ? null : c)), 1800);
     } catch {
-      /* no clipboard access: the link is still there to open */
+      /* no clipboard access */
     }
   };
 
   return (
-    <main className="wrap max-w-[820px] py-14 md:py-20">
-      <a href="/" className="text-[15px] font-semibold text-ink">
-        Иван Богуш
-      </a>
-      <h1 className="h2 mt-8">Превью для клиентов</h1>
+    <div className="page-shell">
+      <header className="topbar">
+        <a href="/" className="topbar-brand">
+          Иван Богуш
+        </a>
+        <nav aria-label="Навигация">
+          <a href="/">На главную</a>
+        </nav>
+      </header>
 
-      {state === "checking" && <p className="mt-6 text-muted">Проверяю доступ…</p>}
+      <main className="legal-main">
+        <h1>Превью для клиентов</h1>
 
-      {state === "locked" && !locked && (
-        <p className="mt-6 max-w-[560px]">
-          Список не собран: при сборке сайта не было токена <code className="text-[15px]">WORKS_TOKEN</code>. Он
-          задаётся в <code className="text-[15px]">.env.local</code> и в секретах репозитория (Settings → Secrets and
-          variables → Actions).
-        </p>
-      )}
+        {state === "checking" && <p className="mt-6 text-muted">Проверяю доступ…</p>}
 
-      {state === "locked" && locked && (
-        <form onSubmit={submit} className="mt-8 max-w-[420px]">
-          <label className="block text-[15px] font-medium text-ink">
-            Токен доступа
-            <input
-              type="password"
-              name="token"
-              required
-              autoFocus
-              autoComplete="current-password"
-              spellCheck={false}
-              value={token}
-              onChange={(e) => {
-                setToken(e.target.value);
-                setWrong(false);
-              }}
-              aria-invalid={wrong}
-              aria-describedby={wrong ? "token-wrong" : undefined}
-              className={fieldClass}
-            />
-          </label>
-          {wrong && (
-            <p id="token-wrong" role="alert" className="mt-2 text-[14px] text-[#a1301f]">
-              Токен не подошёл.
+        {state === "locked" && !locked && (
+          <p className="mt-6">
+            Список не собран: при сборке сайта не было токена <code>WORKS_TOKEN</code>. Он задаётся в{" "}
+            <code>.env.local</code> и в секретах репозитория (Settings → Secrets and variables → Actions).
+          </p>
+        )}
+
+        {state === "locked" && locked && (
+          <form onSubmit={submit} className="bare-form" style={{ maxWidth: "420px", marginTop: "24px" }}>
+            <label className="bare-field-label">
+              Токен доступа
+              <input
+                type="password"
+                name="token"
+                required
+                autoFocus
+                autoComplete="current-password"
+                spellCheck={false}
+                value={token}
+                onChange={(e) => {
+                  setToken(e.target.value);
+                  setWrong(false);
+                }}
+                aria-invalid={wrong}
+                aria-describedby={wrong ? "token-wrong" : undefined}
+                className="bare-input"
+              />
+            </label>
+            {wrong && (
+              <p id="token-wrong" role="alert" style={{ margin: 0, fontSize: "13px" }}>
+                Токен не подошёл.
+              </p>
+            )}
+            <div>
+              <button type="submit" disabled={busy} className="bare-submit">
+                {busy ? "Проверяю…" : "Открыть список"}
+              </button>
+            </div>
+            <p className="bare-note" style={{ margin: 0 }}>
+              Токен сохранится в этом браузере, второй раз вводить не нужно.
             </p>
-          )}
-          <button type="submit" disabled={busy} className="btn mt-5 disabled:opacity-60">
-            {busy ? "Проверяю…" : "Открыть список"}
-          </button>
-          <p className="mt-4 text-[14px] text-muted">Токен сохранится в этом браузере, второй раз вводить не нужно.</p>
-        </form>
-      )}
+          </form>
+        )}
 
-      {state === "open" && (
-        <>
-          <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <p className="label">{entries.length} превью</p>
-            <button type="button" onClick={forget} className="text-[14px] text-muted transition-colors hover:text-ink">
-              Забыть токен в этом браузере
-            </button>
-          </div>
+        {state === "open" && (
+          <div style={{ marginTop: "24px" }}>
+            <div className="case-head" style={{ marginBottom: "16px" }}>
+              <span className="section-meta">{entries.length} превью</span>
+              <button type="button" onClick={forget} className="bare-option">
+                Забыть токен в этом браузере
+              </button>
+            </div>
 
-          {entries.length === 0 ? (
-            <p className="mt-4">Пока ни одного превью.</p>
-          ) : (
-            <ul className="mt-3 divide-y divide-line border-y border-line">
-              {entries.map((e) => (
-                <li key={e.id} className="flex flex-wrap items-center gap-x-6 gap-y-3 py-5">
-                  <div className="min-w-0 flex-1">
-                    <a
-                      href={`/works/${e.id}/`}
-                      target="_blank"
-                      rel="noopener"
-                      className="text-[18px] font-semibold leading-snug text-ink transition-colors hover:text-accent"
-                    >
-                      {e.title}
-                    </a>
-                    <p className="mt-1 text-[14px] leading-[1.5] text-muted">
-                      {e.client} · /works/{e.id}
-                      <br />
-                      {e.updated !== e.published
-                        ? `обновлено ${formatDate(e.updated)}, опубликовано ${formatDate(e.published)}`
-                        : `опубликовано ${formatDate(e.published)}`}
-                    </p>
-                    {(e.placeholders || e.pricing || !e.story) && (
-                      <p className="mt-2 flex flex-wrap gap-2 text-[12.5px]">
-                        {e.placeholders && <span className="rounded-md bg-[#fbeee9] px-2 py-0.5 text-[#a1301f]">заглушки вместо фото</span>}
-                        {!e.story && <span className="rounded-md bg-paper px-2 py-0.5 text-body">без истории</span>}
-                        {e.pricing && <span className="rounded-md bg-accentSoft px-2 py-0.5 text-accent">своя цена</span>}
-                      </p>
-                    )}
-                  </div>
-                  <div className="flex shrink-0 items-center gap-5 text-[15px]">
-                    <button type="button" onClick={() => copy(e.id)} className="text-muted transition-colors hover:text-ink">
-                      {copied === e.id ? "Скопировано" : "Скопировать ссылку"}
-                    </button>
-                    {e.intro && (
-                      <a href={`/works/${e.id}/?intro`} target="_blank" rel="noopener" className="text-muted transition-colors hover:text-ink">
-                        С интро ↗
+            {entries.length === 0 ? (
+              <p>Пока ни одного превью.</p>
+            ) : (
+              <ul className="works-list">
+                {entries.map((e) => (
+                  <li key={e.id} className="works-row">
+                    <div className="works-main">
+                      <a href={`/works/${e.id}/`} target="_blank" rel="noopener" style={{ fontWeight: 500 }}>
+                        {e.title}
                       </a>
-                    )}
-                    <a href={`/works/${e.id}/`} target="_blank" rel="noopener" className="link">
-                      Открыть ↗
-                    </a>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </>
-      )}
-    </main>
+                      <p style={{ marginTop: "4px", fontSize: "13px", color: "var(--ink-2)" }}>
+                        {e.client} · /works/{e.id}
+                        {" · "}
+                        {e.updated !== e.published
+                          ? `обновлено ${formatDate(e.updated)}, опубликовано ${formatDate(e.published)}`
+                          : `опубликовано ${formatDate(e.published)}`}
+                        {e.placeholders ? " · заглушки вместо фото" : ""}
+                        {!e.story ? " · без истории" : ""}
+                        {e.pricing ? " · своя цена" : ""}
+                      </p>
+                    </div>
+                    <div className="works-actions">
+                      <button type="button" onClick={() => copy(e.id)} className="bare-option">
+                        {copied === e.id ? "Скопировано" : "Скопировать ссылку"}
+                      </button>
+                      <a href={`/works/${e.id}/`} target="_blank" rel="noopener">
+                        Открыть ↗
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </main>
+    </div>
   );
 }

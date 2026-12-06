@@ -1,7 +1,7 @@
 // ivanbogush.ru: the site (the static export of the Next.js app in ../out) and its contact form's backend, which emails
 // each message to Ivan through Resend. `npm run deploy` builds the site and deploys both to
 // ivanbogush-contact.bogushivan34.workers.dev; a push to main does the same (../.github/workflows/deploy.yml).
-// ivanbogush.ru's DNS is at reg.ru, not Cloudflare: the domain points at the relay on 45.136.228.66
+// ivanbogush.ru's DNS is at reg.ru, not Cloudflare: the domain points at the relay on 45.15.153.234
 // (relay/README.md), which passes every request on to that workers.dev address.
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
@@ -34,8 +34,9 @@
 		"MAIL_TO": "pr@ivanbogush.ru",
 		// The sending address must be on a domain verified in Resend.
 		"MAIL_FROM": "Сайт ivanbogush.ru <form@ivanbogush.ru>",
-		// Mail arriving at these addresses is forwarded to the FORWARD_TO secret (src/inbound.ts), sent from FORWARD_FROM.
-		"FORWARD_FOR": "pr@ivanbogush.ru",
+		// Mail arriving at these addresses (comma-separated; empty = everything the domain gets) is forwarded to the
+		// FORWARD_TO secret (src/inbound.ts), sent from FORWARD_FROM.
+		"FORWARD_FOR": "",
 		"FORWARD_FROM": "pr@ivanbogush.ru",
 		// Pages allowed to post the form. Comma-separated. The site posts to itself (ivanbogush.ru, or workers.dev when
 		// opened there), but browsers still send the Origin; localhost is the site run with `npm run dev`.

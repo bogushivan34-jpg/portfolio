@@ -2,7 +2,7 @@
 
 import About from "@/components/About";
 import Approach from "@/components/Approach";
-import Contact from "@/components/Contact";
+import Contact, { Footer } from "@/components/Contact";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Reviews from "@/components/Reviews";
@@ -12,9 +12,8 @@ import { useLang } from "@/lib/useLang";
 export default function Home() {
   const [lang, toggleLang] = useLang();
 
-  // Services have a page of their own, /services (app/services)
   return (
-    <>
+    <div className="page-shell">
       <Header lang={lang} onToggleLang={toggleLang} />
       <main>
         <Hero lang={lang} />
@@ -22,8 +21,9 @@ export default function Home() {
         <Reviews lang={lang} />
         <Approach lang={lang} />
         <About lang={lang} />
+        <Contact lang={lang} />
       </main>
-      <Contact lang={lang} />
-    </>
+      <Footer lang={lang} />
+    </div>
   );
 }

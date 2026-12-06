@@ -15,7 +15,7 @@
  * its date updated). The id is the professional's name from work.json ("Dilyara Soley" → /works/dilyara-soley):
  * run it again after changing the site and the id stays; change the name and the old link is removed.
  *
- * The work's title, pricing, intro (the line on the first screen) and story (why this client needs this site) are
+ * The work's title, pricing and story (why this client needs this site) are
  * read from the client's own file, ../Pitches/<client>/work.json, on every run: edit them there, not in
  * data/works.json. Em dashes in them are made hyphens first, in work.json itself (scripts/no-em-dashes.mjs).
  *
@@ -282,8 +282,7 @@ if (placeholders) work.placeholders = true;
 else delete work.placeholders;
 
 // The client's own file, ../Pitches/<client>/work.json, holds what the preview says about this work:
-// its title, its pricing, the intro (the first screen's line to the client) and the story (why this client needs
-// this site). It replaces those four here.
+// its title, its pricing and the story (why this client needs this site). It replaces those three here.
 let told = "no work.json yet: the title is the page's, there is no story";
 if (own) {
   const problems = [];
@@ -308,17 +307,13 @@ if (own) {
       if (problems.length) problems.push("(the full version is published with --full, only when Ivan asks for it)");
     }
   }
-  // The intro is one large line on an otherwise empty screen: a sentence, not a paragraph.
-  if (own.intro) {
-    if (typeof own.intro.text !== "string" || !own.intro.text.trim()) problems.push('"intro" needs a "text" (one sentence to the client)');
-    else if (own.intro.text.length > 100) problems.push(`the intro is ${own.intro.text.length} characters: keep it under 80 (100 at most)`);
-  }
   if (problems.length) fail(`${client}/work.json: ${problems.join("; ")}`);
-  for (const key of ["title", "pricing", "intro", "story"]) {
+  delete work.intro;
+  for (const key of ["title", "pricing", "story"]) {
     if (own[key]) work[key] = own[key];
     else if (key !== "title") delete work[key];
   }
-  told = `from ${client}/work.json: title${own.pricing ? ", pricing" : ""}${own.intro ? ", intro" : ", no intro"}${own.story ? `, story (${own.story.chapters.length} chapters)` : ", no story"}`;
+  told = `from ${client}/work.json: title${own.pricing ? ", pricing" : ""}${own.story ? `, story (${own.story.chapters.length} chapters)` : ", no story"}`;
 }
 writeFileSync(worksFile, JSON.stringify(works, null, 2) + "\n");
 

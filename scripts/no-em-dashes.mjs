@@ -31,7 +31,7 @@ export function hyphenate(text) {
 }
 
 // The fields that are read by the client. Returns what changed: [{ where, before, after }].
-const NOTES = ["title", "intro", "story"];
+const NOTES = ["title", "story"];
 const SKIP = new Set(["anchor", "sources"]);
 export function fixNotes(work, label = "") {
   const changes = [];

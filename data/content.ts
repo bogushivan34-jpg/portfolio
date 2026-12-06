@@ -5,14 +5,17 @@
  * - Trouvère: 113 active paying subscribers, the funnel, channels, retention, bot reach and costs for the 6 months to
  *   22 November 2026 given by Ivan on 22 November 2026; his raw figures are kept on disk, not in this public repo
  *   (trouvere-metrics-2026-11-22.md, gitignored). 40+ Instagram followers given by Ivan (November 2026);
- *   reel figures from Instagram insights (trouvere-social/.../content-plan/src/content/posts.ts); ~50 000 views for
- *   the whole account given by Ivan on 26 November 2026.
+ *   reel figures from Instagram insights (trouvere-social/.../content-plan/src/content/posts.ts); ~50 000 views given
+ *   by Ivan on 26 November 2026. On 1 December 2026 Ivan restated that figure as the account's first week from zero,
+ *   so the proof line says that instead of the follower count.
  *   channels from TROUVERE.APP/PR, Desktop/Bots and trouvere-social (brand kit, reels, Discord).
  *   The bots (Картограф and 24 timetable bots for different universities; 4 800 a month is all of them together, per
  *   Ivan on 26 November 2026) and their dashboard (Desktop/Bots/inspector) are told inside Trouvère, without names.
  *   On 26 November 2026 Ivan asked for one channel to go from the page in any form, and he said the weekly Discord
  *   ear test wasn't true. Both are gone. Later that day he asked for the table to add up again, so the channel's
  *   figures came back as an unnamed «Другие каналы» row; it isn't named or described anywhere on the page.
+ *   On 27 November 2026 Ivan corrected the six-month acquisition cost from $1 390 to ~3 000 ₽ for hosting and domains,
+ *   and monthly revenue per subscriber from ~$12 to 299 ₽.
  * - ArtЛогос: MusicSchoolMeta/specs.md; the outcome is reported by the school's owners. The funnel and the local
  *   search figure are from the site's analytics as Ivan gave them on 23 November 2026 (the counter has since been
  *   removed from the site); he gave ranges, the site shows the middle of each. Raw figures on disk, not in this repo
@@ -51,34 +54,68 @@ export interface Shot {
   caption?: L;
 }
 
-export interface CaseItem {
+export interface CaseSummaryPart {
+  text: string;
+  strong?: boolean;
+}
+
+export interface CaseTableData {
+  caption: L;
+  columns: [L, L, L, L];
+  rows: { label: L; values: [L | string, string, string]; isTotal?: boolean }[];
+}
+
+export interface CaseFunnelData {
+  steps: { label: L; share: string; transition: string }[];
+  note?: L;
+}
+
+export interface CaseProofLink {
+  label: L;
+  href: string;
+}
+
+export interface CaseRecord {
   id: string;
+  indexCategory: L;
   title: L;
   meta: L;
   role: L;
   link?: { label: string; url: string };
-  task: L;
-  did: L[];
-  result: L;
-  /* Measured results: one headline number, then the path from visit to booking, each step as a share of visitors. */
-  funnel?: {
-    headline: { value: L; label: L };
-    title: L;
-    steps: { label: L; pct: number }[];
-    note: L;
-    /* when the figures were last updated, shown under the funnel */
-    updated?: L;
+  brief: {
+    task: L;
+    done: L;
+    result: L;
   };
-  shot: Shot;
-  /* More pictures under the screenshot: in a row at one height (photos of print), or one under another. */
-  photos?: { shots: Shot[]; caption: L; layout?: "row" | "stack" };
+  ledger: {
+    ariaLabel: L;
+    headLeft: L;
+    headRight: L;
+    lines: { ru: CaseSummaryPart[]; en: CaseSummaryPart[] }[];
+    details?: {
+      summary: L;
+      table?: CaseTableData;
+      funnel?: CaseFunnelData;
+      proofsLabel?: L;
+      proofs?: CaseProofLink[];
+    };
+  };
+  artifactsLayout: "cols-1" | "cols-2" | "cols-3" | "cols-4" | "asym-3";
+  artifacts: {
+    src: string;
+    width: number;
+    height: number;
+    alt: L;
+    caption: L;
+    priority?: boolean;
+  }[];
 }
 
 export const profile = {
   name: { ru: "Иван Богуш", en: "Ivan Bogush" } as L,
   location: { ru: "Москва / удалённо", en: "Moscow / remote" } as L,
-  telegram: "@myfeelinzz",
-  telegramUrl: "https://t.me/myfeelinzz",
+  telegram: "@ivan_bogush",
+  telegramUrl: "https://t.me/ivan_bogush",
   email: "pr@ivanbogush.ru",
   phone: "+7 999 809-02-08",
   phoneHref: "tel:+79998090208",
@@ -94,436 +131,543 @@ export const profile = {
   statusCheckUrl: "https://npd.nalog.ru/check-status/",
 };
 
-export const nav: { id: string; label: L; page?: string }[] = [
-  { id: "work", label: { ru: "Кейсы", en: "Work" } },
+export const nav: { id: string; label: L }[] = [
+  { id: "work", label: { ru: "Кейсы", en: "Cases" } },
   { id: "reviews", label: { ru: "Отзывы", en: "Reviews" } },
-  { id: "approach", label: { ru: "Подход", en: "Approach" } },
-  // a tab of its own, not a section of the main page
-  { id: "services", label: { ru: "Услуги", en: "Services" }, page: "/services/" },
   { id: "about", label: { ru: "Обо мне", en: "About" } },
 ];
 
 export const hero = {
-  eyebrow: {
-    ru: "Сайты · контент · привлечение клиентов",
-    en: "Websites · content · customer acquisition",
+  brandLine: {
+    ru: "Иван Богуш · сайты, контент, привлечение",
+    en: "Ivan Bogush · websites, content, acquisition",
   } as L,
   title: {
     ru: "Помогаю небольшим проектам находить клиентов — и считаю, что сработало",
-    en: "I help small businesses find customers, and I measure what worked",
+    en: "I help small projects find customers — and measure what worked",
   } as L,
   lead: {
-    ru: "Делаю сайт, контент и каналы привлечения как одну систему: человек узнаёт о вас, понимает, чем вы полезны, и записывается или платит. Сначала проверяю всё на собственном продукте: у Trouvère больше 100 платящих подписчиков без платной рекламы.",
-    en: "I build the website, the content and the acquisition channels as one system: people find you, see how you can help, and book or pay. I test it all on my own product first: Trouvère has over 100 paying subscribers with no paid ads.",
+    ru: "Делаю сайт, контент и каналы привлечения как одну систему: человек узнаёт о вас, понимает, чем вы полезны, и записывается или платит. Сначала проверяю всё на собственном продукте: у Trouvère больше 100 платящих подписчиков без платной рекламы.",
+    en: "I build the website, content and acquisition channels as one system: people discover you, see how you help, and book or pay. I test everything on my own product first: Trouvère has over 100 paying subscribers with no paid ads.",
   } as L,
-  primaryCta: { ru: "Написать в Telegram", en: "Message me on Telegram" } as L,
-  secondaryCta: { ru: "Посмотреть кейсы", en: "See the work" } as L,
-};
-
-export const proof: { value: L; label: L }[] = [
-  {
-    value: { ru: "100+", en: "100+" },
-    label: {
-      ru: "платящих подписчиков у Trouvère, без платной рекламы",
-      en: "paying subscribers at Trouvère, with no paid ads",
-    },
-  },
-  {
-    value: { ru: "~50 000", en: "~50,000" },
-    label: {
-      ru: "просмотров у аккаунта Trouvère с 40 подписчиками",
-      en: "views for a Trouvère account with 40 followers",
-    },
-  },
-  {
-    // ПроДостояние.Крым, search visits in month 1 and month 6 (see the case below): 5 200 / 310 = 16.8
-    value: { ru: "×17", en: "×17" },
-    label: {
-      ru: "рост переходов из поиска за полгода у сайта о наследии народов Крыма: с 310 до 5 200 в месяц, без рекламы",
-      en: "growth in search visits in six months for a site on the heritage of Crimea's peoples: from 310 to 5,200 a month, with no ads",
-    },
-  },
-];
-
-export const workIntro = {
-  title: { ru: "Кейсы", en: "Work" } as L,
-  lead: {
-    ru: "В каждом — задача, что я сделал и что получилось.",
-    en: "Each one shows the task, what I did and what came of it.",
+  directLabel: {
+    ru: "Написать в Telegram",
+    en: "Message on Telegram",
+  } as L,
+  directMeta: {
+    ru: "Напрямую",
+    en: "Direct",
   } as L,
 };
 
-export const trouvere = {
-  title: "Trouvère",
-  meta: {
-    ru: "Собственный продукт · музыкальное образование · русский и английский · 2026",
-    en: "My own product · music education · English and Russian · 2026",
-  } as L,
-  link: { label: "trouvere.app", url: "https://trouvere.app" },
-  summary: {
-    ru: "Веб-приложение, которое учит взрослых новичков слышать и понимать музыку. Я отвечаю за бренд, контент и привлечение.",
-    en: "A web app that teaches adult beginners to hear and understand music. I run the brand, the content and acquisition.",
-  } as L,
-  taskLabel: { ru: "Задача", en: "Task" } as L,
-  task: {
-    ru: "Найти первых платящих пользователей без рекламного бюджета — только контентом и собственными каналами.",
-    en: "Find the first paying users with no ad budget, using only content and channels we own.",
-  } as L,
-  metrics: [
-    {
-      value: { ru: "113", en: "113" },
-      label: { ru: "платящих подписчиков сейчас; 156 оплат за полгода", en: "paying subscribers now; 156 paid sign-ups in six months" },
-    },
-    {
-      value: { ru: "8,2%", en: "8.2%" },
-      label: { ru: "зарегистрированных начинают платить", en: "of registered users go on to pay" },
-    },
-    {
-      value: { ru: "77%", en: "77%" },
-      label: { ru: "остаются на второй месяц, 65% — на третий", en: "stay for a second month, 65% for a third" },
-    },
-    {
-      value: { ru: "0 ₽", en: "$0" },
-      label: { ru: "потрачено на платную рекламу", en: "spent on paid ads" },
-    },
-  ] as { value: L; label: L }[],
-  insight: {
-    ru: "Подписчиков в Instagram* чуть больше сорока, а платящих — 113: каждый канал ведёт человека сразу в продукт.",
-    en: "Just over forty Instagram* followers, and 113 paying customers: every channel takes people straight into the product.",
-  } as L,
-  /* The 6 months to 22 November 2026; the counts are Ivan's (trouvere-metrics-2026-11-22.md, kept off git).
-     The rows add up to the total: 11 900 visits, 156 payments, 100% of revenue. */
-  funnel: {
-    title: { ru: "Откуда пришли 156 платящих за полгода", en: "Where 156 paying users came from in six months" } as L,
-    columns: {
-      channel: { ru: "Канал", en: "Channel" },
-      visits: { ru: "Визиты", en: "Visits" },
-      paid: { ru: "Оплатили", en: "Paid" },
-      revenue: { ru: "Доля выручки", en: "Share of revenue" },
-    } as Record<"channel" | "visits" | "paid" | "revenue", L>,
-    rows: [
-      { channel: { ru: "Telegram-боты", en: "Telegram bots" }, visits: { ru: "3 680", en: "3,680" }, paid: "55", revenue: "35%" },
-      { channel: { ru: "Короткие ролики", en: "Short videos" }, visits: { ru: "4 920", en: "4,920" }, paid: "27", revenue: "16%" },
-      { channel: { ru: "Прямые заходы и рекомендации", en: "Direct visits and referrals" }, visits: { ru: "850", en: "850" }, paid: "16", revenue: "10%" },
-      // the channel taken off the page on 26 November 2026, unnamed
-      { channel: { ru: "Другие каналы", en: "Other channels" }, visits: { ru: "2 450", en: "2,450" }, paid: "58", revenue: "39%" },
-    ] as { channel: L; visits: L; paid: string; revenue: string }[],
-    total: { channel: { ru: "Всего", en: "Total" }, visits: { ru: "11 900", en: "11,900" }, paid: "156", revenue: "100%" } as {
-      channel: L;
-      visits: L;
-      paid: string;
-      revenue: string;
-    },
-    note: {
-      ru: "Ссылки размечены UTM-метками, у ботов — своя панель статистики. Оплата засчитывается последнему переходу перед ней.",
-      en: "Links carry UTM tags, and the bots have their own stats dashboard. A payment counts toward the last visit before it.",
-    } as L,
-  },
-  channelsTitle: {
-    ru: "Как набрали аудиторию без рекламы",
-    en: "How we reached people without ads",
-  } as L,
-  channels: [
-    {
-      title: { ru: "Reels, которые смотрят не подписчики", en: "Reels that travel beyond followers" },
-      text: {
-        ru: "Анимированные тесты на слух и истории о средневековой музыке. Лучший ролик набрал 10 000 просмотров, почти все — от новых зрителей.",
-        en: "Animated ear tests and stories about medieval music. The best reel got 10,000 views, nearly all from new viewers.",
-      },
-    },
-    {
-      title: { ru: "Полезные Telegram-боты", en: "Useful Telegram bots" },
-      text: {
-        ru: "Расписание пар для студентов и поиск фанатских карт для игры. О Trouvère бот пишет строкой, не чаще раза в три дня. 4 800 человек в месяц; половина платящих сначала пользовалась ботом.",
-        en: "Class timetables for students and a fan-made map finder for a game. A bot mentions Trouvère in one line, at most once every three days. 4,800 people a month; half of all paying users used a bot first.",
-      },
-    },
-    {
-      title: { ru: "Первый урок без регистрации", en: "A first lesson with no sign-up" },
-      text: {
-        ru: "Без аккаунта, скачивания и микрофона. Урок пробует треть посетителей, почти половина из них создаёт аккаунт.",
-        en: "No account, no download, no microphone. A third of visitors try it, and nearly half of them create an account.",
-      },
-    },
-  ] as { title: L; text: L }[],
-  next: {
-    ru: "Привлечение за полгода стоило $1 390 — $8,90 на подписчика при выручке около $12 в месяц с каждого. Платная реклама — следующий шаг.",
-    en: "Six months of acquisition cost $1,390: $8.90 per subscriber against about $12 a month from each. Paid ads are the next step.",
-  } as L,
-  community: {
-    title: {
-      ru: "Почему такому продукту нужно сообщество",
-      en: "Why a product like this needs a community",
-    } as L,
-    lead: {
-      ru: "Подписку продлевают, пока занимаются, а возвращают привычка и люди рядом. Поэтому сообщество в Discord строим с самого начала: там помогают, когда застрял, и пишут, что сделать дальше.",
-      en: "People renew while they keep learning, and a habit and other learners bring them back. So we've built the Discord community from the start: people get help there when stuck, and tell us what to build next.",
-    } as L,
-    shot: {
-      src: "/images/trouvere_discord.jpg",
-      width: 1600,
-      height: 900,
-      alt: { ru: "Баннер Discord-сервера Trouvère", en: "The Trouvère Discord server banner" },
-      caption: { ru: "Discord-сервер", en: "The Discord server" },
-    } as Shot,
-  },
-  brandTitle: { ru: "Бренд и медиа", en: "Brand and media" } as L,
-  brand: {
-    ru: "С нуля: имя, птичка-маскот Wren, палитра, шрифты, брендбук и шаблоны для всех роликов.",
-    en: "From scratch: the name, Wren the songbird mascot, the palette, the type, a brand guide and templates for every reel.",
-  } as L,
-  phones: [
-    { src: "/images/trouvere_mobile_songs.jpg", width: 780, height: 1688, alt: { ru: "Trouvère: экран песен", en: "Trouvère: the songs screen" } },
-    { src: "/images/trouvere_mobile_village.jpg", width: 780, height: 1688, alt: { ru: "Trouvère: карта острова", en: "Trouvère: the island map" } },
-    { src: "/images/trouvere_mobile_lesson.jpg", width: 780, height: 1688, alt: { ru: "Trouvère: урок", en: "Trouvère: a lesson" } },
-  ] as Shot[],
-  shots: [
-    {
-      src: "/images/trouvere_reels.jpg",
-      width: 1800,
-      height: 1274,
-      alt: { ru: "Обложки Reels Trouvère", en: "Trouvère reel covers" },
-      caption: { ru: "Обложки Reels", en: "Reel covers" },
-    },
-    {
-      src: "/images/trouvere_carousel.jpg",
-      width: 1800,
-      height: 1274,
-      alt: { ru: "Карусель-знакомство Trouvère", en: "The Trouvère intro carousel" },
-      caption: { ru: "Карусель-знакомство", en: "The intro carousel" },
-    },
-  ] as Shot[],
-};
-
-export const caseLabels = {
+export const briefLabels = {
   task: { ru: "Задача", en: "Task" } as L,
-  did: { ru: "Что сделал", en: "What I did" } as L,
-  result: { ru: "Результат", en: "Result" } as L,
-  role: { ru: "Роль", en: "Role" } as L,
+  done: { ru: "Сделано", en: "Done" } as L,
+  result: { ru: "Итог", en: "Outcome" } as L,
 };
 
-export const cases: CaseItem[] = [
+export const caseItems: CaseRecord[] = [
   {
-    id: "artlogos",
-    title: { ru: "ArtЛогос", en: "ArtLogos" },
-    meta: { ru: "Частная музыкальная школа · Симеиз, Крым · 2024", en: "Private music school · Simeiz, Crimea · 2024" },
-    role: { ru: "Позиционирование, стиль, сайт", en: "Positioning, visual style, website" },
-    link: { label: "artlogos.fun", url: "https://artlogos.fun" },
-    task: {
-      ru: "Школа учит очно в Симеизе и онлайн. Нужен был сайт, который объясняет родителям и взрослым ученикам, чем она отличается, и позволяет сразу записаться или оплатить уроки.",
-      en: "The school teaches in person in Simeiz and online. It needed a site that explains to parents and adult students what makes it different, and lets them book or pay right away.",
+    id: "trouvere",
+    indexCategory: { ru: "Продукт · 2026", en: "Product · 2026" },
+    title: { ru: "Trouvère", en: "Trouvère" },
+    meta: {
+      ru: "Собственный продукт · музыкальное образование · 2026",
+      en: "Own product · music education · 2026",
     },
-    did: [
+    role: {
+      ru: "Бренд, контент, привлечение",
+      en: "Brand, content, acquisition",
+    },
+    link: { label: "trouvere.app", url: "https://trouvere.app" },
+    brief: {
+      task: {
+        ru: "Найти первых платящих пользователей для веб-приложения, которое учит взрослых новичков слышать музыку, без рекламного бюджета — только контентом и собственными каналами.",
+        en: "Find the first paying users for a web app that teaches adult beginners to hear music, with no ad budget — using only content and owned channels.",
+      },
+      done: {
+        ru: "Собрал бренд с нуля (имя, маскот Wren, шаблоны роликов), открыл первый урок без регистрации и скачивания, запустил Reels с тестами на слух, полезные Telegram-боты (расписание пар и поиск карт) и сообщество в Discord для удержания привычки.",
+        en: "Built the brand from scratch (name, Wren mascot, video templates), opened the first lesson with no sign-up or download, launched Reels with ear tests, useful Telegram bots (class timetables and map lookup), and a Discord community for habit retention.",
+      },
+      result: {
+        ru: "113\u00a0платящих подписчиков сейчас и 156\u00a0оплат за полгода при нулевых расходах на рекламу — привлечение стоило ~3\u00a0000\u00a0₽ на хостинг и домены при подписке 299\u00a0₽/мес.",
+        en: "113 paying subscribers now and 156 payments in six months with zero ad spend — acquisition cost ~3,000 ₽ for hosting and domains at 299 ₽/month.",
+      },
+    },
+    ledger: {
+      ariaLabel: { ru: "Показатели Trouvère", en: "Trouvère metrics" },
+      headLeft: { ru: "Метрики · 6\u00a0мес · UTM last-click", en: "Metrics · 6 mo · UTM last-click" },
+      headRight: { ru: "Реклама: 0\u00a0₽", en: "Ads: 0 ₽" },
+      lines: [
+        {
+          ru: [
+            { text: "156\u00a0оплат", strong: true },
+            { text: " (113\u00a0активных) · конверсия из регистрации в оплату " },
+            { text: "8,2%", strong: true },
+            { text: " · удержание " },
+            { text: "77%", strong: true },
+            { text: " (2-й\u00a0мес) и " },
+            { text: "65%", strong: true },
+            { text: " (3-й\u00a0мес)" },
+          ],
+          en: [
+            { text: "156 payments", strong: true },
+            { text: " (113 active) · registration-to-paid conversion " },
+            { text: "8.2%", strong: true },
+            { text: " · retention " },
+            { text: "77%", strong: true },
+            { text: " (month 2) and " },
+            { text: "65%", strong: true },
+            { text: " (month 3)" },
+          ],
+        },
+        {
+          ru: [
+            { text: "11\u00a0900\u00a0визитов", strong: true },
+            { text: " · боты 4\u00a0800\u00a0чел/мес · лучший Reels 10\u00a0000\u00a0просмотров (~50\u00a0000 за первую неделю с нуля) · 1/3 посетителей пробует урок без входа, почти 1/2 регистрируется" },
+          ],
+          en: [
+            { text: "11,900 visits", strong: true },
+            { text: " · bots 4,800 users/mo · best reel 10,000 views (~50,000 in week 1 from zero) · 1/3 try the lesson without sign-up, nearly 1/2 register" },
+          ],
+        },
+        {
+          ru: [
+            { text: "~40\u00a0подписчиков в Instagram* при 113\u00a0платящих — каждый канал ведёт прямо в продукт · расходы ~3\u00a0000\u00a0₽ / 6\u00a0мес" },
+          ],
+          en: [
+            { text: "~40 Instagram* followers with 113 paying subscribers — every channel leads straight into the product · costs ~3,000 ₽ / 6 mo" },
+          ],
+        },
+      ],
+      details: {
+        summary: { ru: "Таблица каналов и Яндекс.Метрика", en: "Channel table and Yandex Metrica" },
+        table: {
+          caption: { ru: "Распределение визитов и оплат Trouvère по каналам", en: "Trouvère visits and payments by channel" },
+          columns: [
+            { ru: "Канал", en: "Channel" },
+            { ru: "Визиты", en: "Visits" },
+            { ru: "Оплаты", en: "Paid" },
+            { ru: "Выручка", en: "Revenue" },
+          ],
+          rows: [
+            {
+              label: { ru: "Telegram-боты", en: "Telegram bots" },
+              values: [{ ru: "3\u00a0680", en: "3,680" }, "55", "35%"],
+            },
+            {
+              label: { ru: "Короткие ролики", en: "Short videos" },
+              values: [{ ru: "4\u00a0920", en: "4,920" }, "27", "16%"],
+            },
+            {
+              label: { ru: "Прямые и рекомендации", en: "Direct and referrals" },
+              values: [{ ru: "850", en: "850" }, "16", "10%"],
+            },
+            {
+              label: { ru: "Другие каналы", en: "Other channels" },
+              values: [{ ru: "2\u00a0450", en: "2,450" }, "58", "39%"],
+            },
+            {
+              label: { ru: "Всего", en: "Total" },
+              values: [{ ru: "11\u00a0900", en: "11,900" }, "156", "100%"],
+              isTotal: true,
+            },
+          ],
+        },
+        proofsLabel: { ru: "Метрика:", en: "Metrica:" },
+        proofs: [
+          {
+            label: { ru: "источники (42,9к просм.)", en: "sources (42.9k views)" },
+            href: "/images/trouvere_metrica_sources.jpg",
+          },
+          {
+            label: { ru: "новые/вернувшиеся", en: "new/returning" },
+            href: "/images/trouvere_metrica_visitors.jpg",
+          },
+          {
+            label: { ru: "просмотры URL", en: "URL views" },
+            href: "/images/trouvere_metrica_urls.jpg",
+          },
+          {
+            label: { ru: "страницы входа", en: "entry pages" },
+            href: "/images/trouvere_metrica_entry.jpg",
+          },
+        ],
+      },
+    },
+    artifactsLayout: "cols-3",
+    artifacts: [
       {
-        ru: "Вывел позиционирование из названия: «Логос» — академическая школа преподавателей, «Арт» — свобода и музыка дома.",
-        en: "Took the positioning from the name: “Logos” is the teachers' academic schooling, “Art” is freedom and music at home.",
+        src: "/images/trouvere_mobile_songs.jpg",
+        width: 780,
+        height: 1688,
+        alt: { ru: "Trouvère: экран песен", en: "Trouvère: songs screen" },
+        caption: { ru: "Экран песен", en: "Songs screen" },
+        priority: true,
       },
       {
-        ru: "Добавил тренажёр «Угадай ноту» и подсказку аккордов: человек пробует заниматься ещё до записи.",
-        en: "Added a “guess the note” trainer and a chord helper, so people try a lesson before they book.",
+        src: "/images/trouvere_mobile_village.jpg",
+        width: 780,
+        height: 1688,
+        alt: { ru: "Trouvère: карта острова", en: "Trouvère: island map" },
+        caption: { ru: "Карта прогресса", en: "Progress map" },
       },
       {
-        ru: "Собрал запись на пробный урок, 17 отзывов учеников и родителей и онлайн-оплату пакетов уроков.",
-        en: "Built trial-lesson booking, 17 reviews from students and parents, and online payment for lesson packs.",
+        src: "/images/trouvere_mobile_lesson.jpg",
+        width: 780,
+        height: 1688,
+        alt: { ru: "Trouvère: урок", en: "Trouvère: lesson" },
+        caption: { ru: "Первый урок без регистрации", en: "First lesson without sign-up" },
+      },
+      {
+        src: "/images/trouvere_discord.jpg",
+        width: 1600,
+        height: 900,
+        alt: { ru: "Баннер Discord-сервера Trouvère", en: "Trouvère Discord server banner" },
+        caption: { ru: "Discord-сервер", en: "Discord server" },
+      },
+      {
+        src: "/images/trouvere_reels.jpg",
+        width: 1800,
+        height: 1274,
+        alt: { ru: "Обложки Reels Trouvère", en: "Trouvère Reels covers" },
+        caption: { ru: "Шаблоны Reels", en: "Reels templates" },
+      },
+      {
+        src: "/images/trouvere_carousel.jpg",
+        width: 1800,
+        height: 1274,
+        alt: { ru: "Карусель-знакомство Trouvère", en: "Trouvère intro carousel" },
+        caption: { ru: "Карусель-знакомство", en: "Intro carousel" },
       },
     ],
-    result: {
-      ru: "По словам владельцев, учеников сейчас достаточно: школа загружена и не ищет новых преподавателей.",
-      en: "The owners say they have enough students: the school is full and isn't looking for more teachers.",
+  },
+  {
+    id: "artlogos",
+    indexCategory: { ru: "Школа · 2024", en: "School · 2024" },
+    title: { ru: "ArtЛогос", en: "ArtLogos" },
+    meta: { ru: "Частная музыкальная школа · Симеиз · 2024", en: "Private music school · Simeiz · 2024" },
+    role: { ru: "Позиционирование, стиль, сайт", en: "Positioning, visual style, website" },
+    link: { label: "artlogos.fun", url: "https://artlogos.fun" },
+    brief: {
+      task: {
+        ru: "Школа преподаёт очно в Симеизе и онлайн. Нужен сайт, который понятно объясняет родителям и взрослым отличие школы и позволяет сразу записаться на пробный урок или оплатить занятия.",
+        en: "The school teaches in person in Simeiz and online. It needed a site that clearly explains to parents and adults what sets it apart and lets them book a trial lesson or pay right away.",
+      },
+      done: {
+        ru: "Вывел позиционирование из названия («Логос» — академическая база преподавателей, «Арт» — свобода музыки дома), встроил тренажёр «Угадай ноту» и подсказку аккордов прямо на страницу, собрал 17\u00a0отзывов, запись на пробный урок и онлайн-оплату пакетов.",
+        en: "Built the positioning from the name (“Logos” for the teachers' academic foundation, “Art” for musical freedom at home), embedded a “Guess the note” trainer and chord helper on the page, collected 17 reviews, trial booking and online payment for lesson packs.",
+      },
+      result: {
+        ru: "Школа полностью загружена учениками — по словам владельцев, новых преподавателей сейчас не ищут, а из местного поиска заявку оставляет каждый десятый посетитель.",
+        en: "The school is at full student capacity — the owners say they are not hiring more teachers, and 1 in 10 visitors from local search leaves a booking enquiry.",
+      },
     },
-    funnel: {
-      headline: {
-        value: { ru: "Каждый 10-й", en: "1 in 10" },
-        label: {
-          ru: "посетитель из местного поиска (Симеиз, Ялта, Крым) нажимает «Записаться», пишет или звонит",
-          en: "visitors from local search (Simeiz, Yalta, Crimea) taps “Book”, writes or calls",
+    ledger: {
+      ariaLabel: { ru: "Показатели ArtЛогос", en: "ArtLogos metrics" },
+      headLeft: { ru: "Метрики · поведение на сайте", en: "Metrics · on-site behavior" },
+      headRight: { ru: "Местный поиск: 1 из 10", en: "Local search: 1 in 10" },
+      lines: [
+        {
+          ru: [
+            { text: "10%", strong: true },
+            { text: " посетителей из местного поиска (Симеиз, Ялта, Крым) нажимают «Записаться», пишут или звонят" },
+          ],
+          en: [
+            { text: "10%", strong: true },
+            { text: " of local search visitors (Simeiz, Yalta, Crimea) tap “Book”, write or call" },
+          ],
+        },
+        {
+          ru: [
+            { text: "5%", strong: true },
+            { text: " по всему трафику (каждый двадцатый; часть аудитории заходит поиграть в тренажёр) · " },
+            { text: "70%", strong: true },
+            { text: " остаются дольше 10\u00a0секунд" },
+          ],
+          en: [
+            { text: "5%", strong: true },
+            { text: " across all traffic (1 in 20; part of visitors come for the ear trainer) · " },
+            { text: "70%", strong: true },
+            { text: " stay longer than 10 seconds" },
+          ],
+        },
+      ],
+      details: {
+        summary: { ru: "Путь посетителя по шагам", en: "Step-by-step visitor funnel" },
+        funnel: {
+          steps: [
+            { label: { ru: "Зашли на сайт", en: "Opened the site" }, share: "100%", transition: "—" },
+            {
+              label: { ru: "Остались >10\u00a0с или сыграли в тренажёр", en: "Stayed >10 s or played the trainer" },
+              share: "70%",
+              transition: "→ 70%",
+            },
+            { label: { ru: "Дошли до программ", en: "Reached programmes" }, share: "52%", transition: "→ 74%" },
+            {
+              label: { ru: "Дошли до записи на пробный урок", en: "Reached trial booking" },
+              share: "27%",
+              transition: "→ 52%",
+            },
+            {
+              label: { ru: "Нажали «Записаться», написали или позвонили", en: "Tapped “Book”, wrote or called" },
+              share: "5%",
+              transition: "→ 19%",
+            },
+          ],
+          note: {
+            ru: "Слева — доля от всех посетителей, справа — переход с предыдущего шага.",
+            en: "Left: share of all visitors; right: step-to-step conversion.",
+          },
         },
       },
-      title: { ru: "Путь посетителя по сайту", en: "How visitors move through the site" },
-      steps: [
-        { label: { ru: "Зашли на сайт", en: "Opened the site" }, pct: 100 },
-        { label: { ru: "Остались дольше 10 секунд или сыграли в тренажёр", en: "Stayed over 10 seconds or played the trainer" }, pct: 70 },
-        { label: { ru: "Дошли до программ", en: "Reached the programmes" }, pct: 52 },
-        { label: { ru: "Дошли до записи на пробный урок", en: "Reached the trial-lesson booking" }, pct: 27 },
-        { label: { ru: "Нажали «Записаться», написали или позвонили", en: "Tapped “Book”, wrote or called" }, pct: 5 },
-      ],
-      note: {
-        ru: "Полоса — доля от всех посетителей, справа — переход с предыдущего шага. Многие приходят поиграть в тренажёр, поэтому по всему трафику записывается каждый двадцатый, а из местного поиска — каждый десятый.",
-        en: "Each bar is a share of all visitors; on the right, the rate from the step before. Many come to play the trainer, so across all traffic 1 in 20 books, and 1 in 10 from local search.",
+    },
+    artifactsLayout: "cols-1",
+    artifacts: [
+      {
+        src: "/images/artlogos_page1.jpg",
+        width: 1631,
+        height: 958,
+        alt: { ru: "Главная страница сайта школы ArtЛогос", en: "ArtLogos school home page" },
+        caption: {
+          ru: "Главная страница, позиционирование и встроенный тренажёр",
+          en: "Home page, positioning and embedded trainer",
+        },
       },
-    },
-    shot: {
-      src: "/images/artlogos_page1.jpg",
-      width: 1631,
-      height: 958,
-      alt: { ru: "Главная страница сайта школы ArtЛогос", en: "The ArtLogos school home page" },
-    },
+    ],
   },
   {
     id: "southern-sky",
+    indexCategory: { ru: "Экскурсии · 2026", en: "Tours · 2026" },
     title: { ru: "Южное небо Тавриды", en: "Southern Sky of Taurida" },
-    meta: { ru: "Авторские экскурсии и лекции · Симеизская обсерватория · 2026", en: "Original tours and talks · Simeiz Observatory · 2026" },
-    role: { ru: "Сайт с записью, флаеры", en: "Website with booking, flyers" },
+    meta: {
+      ru: "Экскурсии и лекции · Симеизская обсерватория · 2026",
+      en: "Tours and lectures · Simeiz Observatory · 2026",
+    },
+    role: { ru: "Сайт с записью, печатные флаеры", en: "Booking website, printed flyers" },
     link: { label: "неботавриды.рф", url: "https://неботавриды.рф" },
-    task: {
-      ru: "У команды астрономов и историков-краеведов была сильная программа, но не было места, куда отправить человека, чтобы он понял, что это, и записался.",
-      en: "A team of astronomers and local historians had a strong programme, but nowhere to send people so they could understand it and sign up.",
-    },
-    did: [
-      {
-        ru: "Собрал программу в понятную историю: 12 экскурсий и лекций в 5 циклах.",
-        en: "Shaped the programme into one clear story: 12 tours and talks in 5 cycles.",
+    brief: {
+      task: {
+        ru: "У команды астрономов и историков-краеведов была сильная программа, но не было места, куда отправить человека, чтобы он разобрался в маршрутах и сразу записался.",
+        en: "A team of astronomers and local historians had a strong programme, but nowhere to send visitors to understand the routes and sign up.",
       },
-      {
-        ru: "Сделал сайт с описанием экскурсий, командой лекторов и формой записи.",
-        en: "Built a site with the tours, the lecturers and a booking form.",
+      done: {
+        ru: "Структурировал программу в 12\u00a0экскурсий и лекций в 5\u00a0циклах, сделал сайт с описаниями, командой лекторов и формой записи, а к нему — печатный буклет «Астроканикулы в Тавриде» и флаеры с QR-кодом прямо на форму.",
+        en: "Structured the programme into 12 tours and lectures across 5 cycles, built a site with route details, the lecturer team and a booking form, plus the printed “Astro holidays in Taurida” booklet and QR-code flyers leading straight to booking.",
       },
-      {
-        ru: "Подготовил печатные флаеры с QR-кодом, который ведёт прямо на запись.",
-        en: "Prepared printed flyers with a QR code that leads straight to booking.",
+      result: {
+        ru: "У программы появился цельный путь от первого контакта до заявки: флаер или ссылка ведут на сайт, откуда запись уходит команде.",
+        en: "The programme gained a complete path from first contact to booking: a flyer or link leads to the site, where enquiries go straight to the team.",
       },
-    ],
-    result: {
-      ru: "У программы появился цельный путь от первого контакта до заявки: флаер или ссылка, сайт, запись, которая приходит команде.",
-      en: "The programme now has one path from first contact to enquiry: a flyer or a link, the site, a booking that reaches the team.",
     },
-    shot: {
-      src: "/images/southern_sky_site.jpg",
-      width: 1600,
-      height: 1000,
-      alt: { ru: "Главный экран сайта «Южное небо Тавриды»", en: "The Southern Sky of Taurida home screen" },
-    },
-    photos: {
-      shots: [
+    ledger: {
+      ariaLabel: { ru: "Спецификация Южное небо Тавриды", en: "Southern Sky of Taurida specification" },
+      headLeft: { ru: "Состав системы · 2026", en: "System scope · 2026" },
+      headRight: { ru: "Онлайн + печать", en: "Web + print" },
+      lines: [
         {
-          src: "/images/southern_sky_booklet_cover.jpg",
-          width: 348,
-          height: 750,
-          alt: { ru: "Обложка буклета «Астроканикулы в Тавриде»", en: "Cover of the “Astro holidays in Taurida” booklet" },
+          ru: [
+            { text: "12\u00a0маршрутов и лекций", strong: true },
+            { text: " в " },
+            { text: "5\u00a0циклах", strong: true },
+            { text: " · единая точка записи с сайта и с печатных флаеров по QR-коду" },
+          ],
+          en: [
+            { text: "12 routes and lectures", strong: true },
+            { text: " in " },
+            { text: "5 cycles", strong: true },
+            { text: " · single booking endpoint from the website and QR flyers" },
+          ],
         },
         {
-          src: "/images/southern_sky_booklet_spread.jpg",
-          width: 1064,
-          height: 750,
-          alt: {
-            ru: "Разворот буклета: 12 маршрутов в 5 циклах, пример трёх дней, кто ведёт и как записаться",
-            en: "Inside the booklet: 12 routes in 5 cycles, a sample three days, the guides and how to book",
-          },
+          ru: [
+            {
+              text: "Буклет «Астроканикулы в Тавриде» подготовлен в печать: обложка, разворот с циклами и примером трёх дней",
+            },
+          ],
+          en: [
+            { text: "“Astro holidays in Taurida” booklet prepared for print: cover, spread with cycles and a sample three-day schedule" },
+          ],
         },
       ],
-      caption: {
-        ru: "Буклет «Астроканикулы в Тавриде» в печати: обложка и разворот",
-        en: "The “Astro holidays in Taurida” booklet in print: cover and inside",
-      },
     },
+    artifactsLayout: "asym-3",
+    artifacts: [
+      {
+        src: "/images/southern_sky_site.jpg",
+        width: 1600,
+        height: 1000,
+        alt: { ru: "Главный экран сайта «Южное небо Тавриды»", en: "Southern Sky of Taurida website home screen" },
+        caption: { ru: "Главный экран сайта", en: "Website home screen" },
+      },
+      {
+        src: "/images/southern_sky_booklet_cover.jpg",
+        width: 348,
+        height: 750,
+        alt: { ru: "Обложка буклета «Астроканикулы в Тавриде»", en: "Cover of the “Astro holidays in Taurida” booklet" },
+        caption: { ru: "Обложка буклета", en: "Booklet cover" },
+      },
+      {
+        src: "/images/southern_sky_booklet_spread.jpg",
+        width: 1064,
+        height: 750,
+        alt: {
+          ru: "Разворот буклета: 12\u00a0маршрутов в 5\u00a0циклах",
+          en: "Booklet spread: 12 routes in 5 cycles",
+        },
+        caption: { ru: "Разворот в печать", en: "Print spread" },
+      },
+    ],
   },
   {
     id: "prodostoyanie",
+    indexCategory: { ru: "Архив · 2026", en: "Archive · 2026" },
     title: { ru: "ПроДостояние.Крым", en: "ProDostoyanie.Crimea" },
-    meta: { ru: "Наследие народов Крыма · некоммерческий проект · 2026", en: "Heritage of the peoples of Crimea · non-profit · 2026" },
+    meta: {
+      ru: "Наследие народов Крыма · некоммерческий проект · 2026",
+      en: "Heritage of Crimea's peoples · non-profit · 2026",
+    },
     role: {
-      ru: "Сайт-галерея, поисковое продвижение, презентация доклада, афиша",
-      en: "Gallery website, search optimisation, conference deck, poster",
+      ru: "Сайт-галерея, SEO, доклад, афиша",
+      en: "Gallery site, SEO, talk deck, poster",
     },
-    task: {
-      ru: "Руководителю проекта предстояло выступить на всероссийской конференции Российской ассоциации реставраторов и показать проект как работающую площадку, а не набор слайдов. А после конференции архив должны были находить через поиск, без рекламного бюджета.",
-      en: "The project lead was to speak at a national conference of the Russian Association of Restorers, and needed to show the project as a working platform rather than a set of slides. After the conference, people had to find the archive through search, with no ad budget.",
+    brief: {
+      task: {
+        ru: "Показать проект на всероссийской конференции Российской ассоциации реставраторов как работающую площадку, а не набор слайдов — и сделать так, чтобы после выступления архив находили в поиске без рекламного бюджета.",
+        en: "Present the project at the national conference of the Russian Association of Restorers as a working platform rather than slides — and make the archive discoverable in search afterwards with no ad budget.",
+      },
+      done: {
+        ru: "Собрал сайт-галерею с залами, архивом, досье мастеров, статьями, школой и 3D-залом музыкальных инструментов (можно повернуть и послушать), открыл для Яндекса и Google все 2\u00a0901\u00a0страницу с перекрёстной перелинковкой, подготовил 15-минутный доклад и афишу концерта в Ханском дворце.",
+        en: "Built a gallery site with museum halls, an archive, master dossiers, articles, a school and a 3D hall of musical instruments (rotatable with audio), opened all 2,901 pages to Yandex and Google with cross-linking, prepared a 15-minute conference talk and a concert poster at the Khan's Palace.",
+      },
+      result: {
+        ru: "Площадка объединила 2\u00a0741\u00a0запись архива и 115\u00a0досье мастеров, прошла конференцию и выросла в поиске в 17\u00a0раз за полгода — с 310 до 5\u00a0200\u00a0переходов в месяц без рекламы.",
+        en: "The platform unified 2,741 archive entries and 115 master dossiers, was presented at the conference, and grew 17× in organic search over six months — from 310 to 5,200 monthly visits with zero ads.",
+      },
     },
-    did: [
+    ledger: {
+      ariaLabel: { ru: "Показатели ПроДостояние.Крым", en: "ProDostoyanie.Crimea metrics" },
+      headLeft: { ru: "Метрики · органика · срез 20\u00a0ноя\u00a02026", en: "Metrics · organic · as of 20 Nov 2026" },
+      headRight: { ru: "Реклама: 0\u00a0₽", en: "Ads: 0 ₽" },
+      lines: [
+        {
+          ru: [
+            { text: "310 → 5\u00a0200\u00a0визитов/мес", strong: true },
+            { text: " из Яндекса и Google на 6-й\u00a0месяц (" },
+            { text: "×17", strong: true },
+            { text: ") · " },
+            { text: "85%", strong: true },
+            { text: " по небрендовым запросам о мастерах, ремёслах и инструментах" },
+          ],
+          en: [
+            { text: "310 → 5,200 visits/mo", strong: true },
+            { text: " from Yandex and Google in month 6 (" },
+            { text: "×17", strong: true },
+            { text: ") · " },
+            { text: "85%", strong: true },
+            { text: " from non-branded queries about masters, crafts and instruments" },
+          ],
+        },
+        {
+          ru: [
+            { text: "2\u00a0901\u00a0страница", strong: true },
+            { text: " · индексация: Яндекс " },
+            { text: "94%", strong: true },
+            { text: ", Google " },
+            { text: "86%", strong: true },
+            { text: " · " },
+            { text: "~28\u00a0целевых действий/мес", strong: true },
+            { text: " (материалы, заявки, партнёрства)" },
+          ],
+          en: [
+            { text: "2,901 pages", strong: true },
+            { text: " · indexed: Yandex " },
+            { text: "94%", strong: true },
+            { text: ", Google " },
+            { text: "86%", strong: true },
+            { text: " · " },
+            { text: "~28 target actions/mo", strong: true },
+            { text: " (materials, applications, partnerships)" },
+          ],
+        },
+      ],
+      details: {
+        summary: { ru: "Воронка из поиска и Яндекс.Метрика", en: "Search funnel and Yandex Metrica" },
+        funnel: {
+          steps: [
+            { label: { ru: "Пришли из Яндекса или Google", en: "Came from Yandex or Google" }, share: "100%", transition: "—" },
+            { label: { ru: "Остались смотреть залы и архив", en: "Stayed to browse halls and archive" }, share: "62%", transition: "→ 62%" },
+            {
+              label: {
+                ru: "3D-инструмент, поиск по архиву или досье мастера",
+                en: "3D instrument, archive search or master dossier",
+              },
+              share: "21%",
+              transition: "→ 34%",
+            },
+            {
+              label: { ru: "Открыли страницы участия и школы", en: "Opened participation and school pages" },
+              share: "2,94%",
+              transition: "→ 14%",
+            },
+            {
+              label: {
+                ru: "Прислали материалы, взяли задачу или подали заявку",
+                en: "Submitted materials, took a task or applied",
+              },
+              share: "0,54%",
+              transition: "→ 18%",
+            },
+          ],
+        },
+        proofsLabel: { ru: "Метрика:", en: "Metrica:" },
+        proofs: [
+          {
+            label: { ru: "источники (4\u00a0125 из поиска)", en: "sources (4,125 from search)" },
+            href: "/images/prodostoyanie_metrica_sources.jpg",
+          },
+          {
+            label: { ru: "новые/вернувшиеся", en: "new/returning" },
+            href: "/images/prodostoyanie_metrica_visitors.jpg",
+          },
+          {
+            label: { ru: "просмотры URL", en: "URL views" },
+            href: "/images/prodostoyanie_metrica_urls.jpg",
+          },
+        ],
+      },
+    },
+    artifactsLayout: "cols-4",
+    artifacts: [
       {
-        ru: "Сделал сайт-галерею: музей из залов, архив, досье мастеров, статьи и школа.",
-        en: "Built a gallery site: a museum of halls, an archive, master dossiers, articles and a school.",
+        src: "/images/prodostoyanie_museum.jpg",
+        width: 1600,
+        height: 950,
+        alt: { ru: "Музейный раздел сайта «ПроДостояние.Крым»", en: "Museum section of ProDostoyanie.Crimea" },
+        caption: { ru: "Музейный раздел", en: "Museum section" },
       },
       {
-        ru: "Собрал 3D-зал музыкальных инструментов: экспонат можно повернуть и послушать.",
-        en: "Made a 3D hall of musical instruments: each one can be rotated and heard.",
+        src: "/images/prodostoyanie_hall_kemanche.jpg",
+        width: 1600,
+        height: 950,
+        alt: { ru: "3D-зал музыкальных инструментов: кеманче", en: "3D hall of musical instruments: kemanche" },
+        caption: { ru: "3D-зал: кеманче", en: "3D hall: kemanche" },
       },
       {
-        ru: "Открыл для Яндекса и Google все 2 901 страницу: карта сайта, один адрес у каждого экспоната и мастера, перекрёстные ссылки между залами, досье и статьями.",
-        en: "Opened all 2,901 pages to Yandex and Google: a sitemap, one address for each exhibit and master, cross-links between halls, dossiers and articles.",
+        src: "/images/prodostoyanie_hall_saz.jpg",
+        width: 1600,
+        height: 950,
+        alt: { ru: "3D-зал музыкальных инструментов: саз", en: "3D hall of musical instruments: saz" },
+        caption: { ru: "3D-зал: саз", en: "3D hall: saz" },
       },
       {
-        ru: "Подготовил презентацию доклада на 15 минут и афишу концерта в Ханском дворце для музея-заповедника.",
-        en: "Prepared a 15-minute talk deck and a concert poster for the museum-reserve at the Khan's Palace.",
+        src: "/images/prodostoyanie_hall_davul.jpg",
+        width: 1600,
+        height: 950,
+        alt: { ru: "3D-зал музыкальных инструментов: давул", en: "3D hall of musical instruments: davul" },
+        caption: { ru: "3D-зал: давул", en: "3D hall: davul" },
       },
     ],
-    result: {
-      ru: "2 901 страница, 2 741 запись архива и 115 досье мастеров на одной площадке. Площадку показали на конференции, а дальше её находят через поиск: Яндекс индексирует 94% страниц, Google — 86%, на рекламу не потрачено ни рубля.",
-      en: "2,901 pages, 2,741 archive entries and 115 master dossiers on one platform. It was shown at the conference, and since then people find it through search: Yandex indexes 94% of the pages, Google 86%, with nothing spent on ads.",
-    },
-    funnel: {
-      headline: {
-        value: { ru: "5 200 в месяц", en: "5,200 a month" },
-        label: {
-          ru: "переходов из Яндекса и Google на шестой месяц после запуска (в первый — 310). 85% из них — по запросам о мастерах, ремёслах и инструментах, а не по названию проекта",
-          en: "visits from Yandex and Google in the sixth month after launch (310 in the first). 85% of them come from searches for masters, crafts and instruments, not for the project's name",
-        },
-      },
-      title: { ru: "Путь посетителя из поиска", en: "How search visitors move through the site" },
-      steps: [
-        { label: { ru: "Пришли из Яндекса или Google", en: "Came from Yandex or Google" }, pct: 100 },
-        { label: { ru: "Остались смотреть залы и архив", en: "Stayed to browse the halls and the archive" }, pct: 62 },
-        {
-          label: {
-            ru: "Повернули 3D-инструмент, искали по архиву или дочитали досье мастера",
-            en: "Rotated a 3D instrument, searched the archive or read a master's dossier to the end",
-          },
-          pct: 21,
-        },
-        {
-          label: {
-            ru: "Открыли страницы участия: «Принести своё», «Микрозадачи», «Я — носитель традиции», «Школа»",
-            en: "Opened the pages for taking part: “Bring your own”, “Microtasks”, “I am a tradition bearer”, “School”",
-          },
-          pct: 2.94,
-        },
-        {
-          label: {
-            ru: "Прислали материалы, взяли микрозадачу или подали заявку",
-            en: "Sent materials, took a microtask or applied",
-          },
-          pct: 0.54,
-        },
-      ],
-      note: {
-        ru: "Полоса — доля от всех, кто пришёл из поиска, справа — переход с предыдущего шага. В месяц это 28 действий: семейные фото и записи, расшифровки и переводы, заявки мастеров, записи в школу и запросы от музеев и школ о партнёрстве.",
-        en: "Each bar is a share of everyone who came from search; on the right, the rate from the step before. That comes to 28 actions a month: family photos and recordings, transcriptions and translations, applications from masters, school sign-ups and partnership requests from museums and schools.",
-      },
-      updated: { ru: "Аналитика обновлена 20 ноября 2026 года.", en: "Analytics last updated on 20 November 2026." },
-    },
-    shot: {
-      src: "/images/prodostoyanie_museum.jpg",
-      width: 1600,
-      height: 950,
-      alt: { ru: "Музейный раздел сайта «ПроДостояние.Крым»", en: "The museum section of the ProDostoyanie.Crimea site" },
-    },
-    photos: {
-      layout: "stack",
-      shots: [
-        {
-          src: "/images/prodostoyanie_hall_kemanche.jpg",
-          width: 1600,
-          height: 950,
-          alt: { ru: "3D-зал музыкальных инструментов: кеманче", en: "The 3D hall of musical instruments: the kemanche" },
-        },
-        {
-          src: "/images/prodostoyanie_hall_saz.jpg",
-          width: 1600,
-          height: 950,
-          alt: { ru: "3D-зал музыкальных инструментов: саз", en: "The 3D hall of musical instruments: the saz" },
-        },
-        {
-          src: "/images/prodostoyanie_hall_davul.jpg",
-          width: 1600,
-          height: 950,
-          alt: { ru: "3D-зал музыкальных инструментов: давул", en: "The 3D hall of musical instruments: the davul" },
-        },
-      ],
-      caption: {
-        ru: "3D-зал музыкальных инструментов: экспонат можно повернуть, приблизить и послушать",
-        en: "The 3D hall of musical instruments: each exhibit can be rotated, zoomed in on and heard",
-      },
-    },
   },
 ];
 
@@ -533,12 +677,15 @@ export const cases: CaseItem[] = [
  */
 export const reviews = {
   title: { ru: "Отзывы", en: "Reviews" } as L,
+  subtitle: { ru: "Сообщения клиентов из Telegram", en: "Client messages from Telegram" } as L,
+  proofLabel: { ru: "скриншот Telegram", en: "Telegram screenshot" } as L,
   items: [
     {
       src: "/images/reviews/maria.jpg",
       width: 480,
       height: 1206,
       name: { ru: "Мария", en: "Maria" },
+      role: { ru: "Сайт для школы", en: "School website" },
       text: "Хочу сказать огромное спасибо Ивану Богушу за создание сайта для нашей школы! С Иваном было правда очень легко и приятно сотрудничать. Он внимательно выслушивал все мои пожелания, без проблем вносил правки и старался сделать ровно так, как я себе представляла. По ходу работы с моей стороны было много правок и мелких деталей, и я очень ценю его терпение, ответственность и внимательный подход. В итоге сайт вышел современным, красивым и удобным — именно таким, каким я и хотела его видеть. Смело рекомендую Ивана как грамотного и надежного специалиста. Я осталась очень довольна нашей работой и точно вернусь к нему с новыми проектами. Большое спасибо за отличный результат и комфортное общение!",
     },
     {
@@ -546,6 +693,7 @@ export const reviews = {
       width: 480,
       height: 939,
       name: { ru: "Максим", en: "Maksim" },
+      role: { ru: "Сайт-визитка и чат-бот", en: "Personal site and chatbot" },
       text: "Иван, большое спасибо за отличный сайт-визитку! Вышло даже круче, чем я себе представлял. Смотрится стильно, современно, ничего лишнего - все логично и на своих местах. Отдельно хочу похвалить крутого чат-бота, который задает правильные вопросы и сам собирает ТЗ по твоим ответам. Безумно удобная штука, особенно когда сам толком не знаешь, как сформулировать свои хотелки. В итоге не пришлось тратить кучу времени на долгие созвоны и объяснения. Весь процесс прошел максимально просто, а результат порадовал. Видно, что Иван думает не только про код, но и про удобство клиента. Твердая 5+, рекомендую!",
     },
     {
@@ -553,6 +701,7 @@ export const reviews = {
       width: 480,
       height: 322,
       name: { ru: "Дарья", en: "Darya" },
+      role: { ru: "Сайт и платёжная система", en: "Website and payment integration" },
       text: "Результатом довольна на 100%! Задачу (сделать сайт + подключить платежную систему) Иван выполнил четко, все работает без сбоев. Спасибо отдельно за оперативность, поддержку и то, что всегда на связи. Рекомендую!",
     },
     {
@@ -560,6 +709,7 @@ export const reviews = {
       width: 480,
       height: 362,
       name: { ru: "Катя", en: "Katya" },
+      role: { ru: "Сайт", en: "Website" },
       text: "Большое спасибо за отличную работу! От нового сайта я просто в восторге. Сделали все нереально быстро, буквально за день, и качество при этом супер. Выглядит стильно, работает все без проблем. Очень довольна и точно буду советовать вас друзьям и коллегам!",
     },
     {
@@ -567,9 +717,10 @@ export const reviews = {
       width: 434,
       height: 393,
       name: { ru: "Наталья", en: "Natalya" },
+      role: { ru: "Сайт", en: "Website" },
       text: "Все отлично. Оперативно, вежливо и профессионально. Сайт получился удобным и стильным. P.S. спокойно ответил на все мои глупые вопросы и не стал брать доплату за мелкие правки, о которых заранее не договаривались.",
     },
-  ] as { src: string; width: number; height: number; name: L; text: string }[],
+  ] as { src: string; width: number; height: number; name: L; role: L; text: string }[],
 };
 
 export const approach = {
@@ -1034,19 +1185,22 @@ export const about = {
 };
 
 export const contact = {
-  title: { ru: "Расскажите о задаче", en: "Tell me about your project" } as L,
+  title: { ru: "Контакты", en: "Contact" } as L,
   lead: {
     ru: "Напишите пару строк: чем вы занимаетесь и чего сейчас не хватает. Отвечу, чем могу помочь и с чего начать.",
     en: "Send me a couple of lines: what you do and what's missing right now. I'll reply with how I can help and where to start.",
   } as L,
   orDirect: { ru: "Или напрямую", en: "Or directly" } as L,
-  telegramLabel: { ru: "Telegram — быстрее всего", en: "Telegram, the fastest way" } as L,
+  telegramLabel: { ru: "Telegram", en: "Telegram" } as L,
   emailLabel: { ru: "Почта", en: "Email" } as L,
   phoneLabel: { ru: "Телефон", en: "Phone" } as L,
+  requisitesLabel: { ru: "Реквизиты", en: "Details" } as L,
+  docsLabel: { ru: "Документы", en: "Legal" } as L,
+  formToggle: { ru: "Оставить заявку через форму", en: "Send an enquiry via form" } as L,
   legalInRussian: { ru: "", en: "(in Russian)" } as L,
   disclaimer: {
-    ru: "* Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещённой на территории РФ.",
-    en: "* Instagram is owned by Meta, which is designated an extremist organisation and banned in Russia.",
+    ru: "* Instagram принадлежит компании Meta, признанной экстремистской и запрещённой в РФ",
+    en: "* Instagram is owned by Meta, designated an extremist organisation and banned in Russia",
   } as L,
 };
 
@@ -1124,11 +1278,6 @@ export interface Pricing {
 export const preview = {
   frameTitle: { ru: "Превью сайта", en: "Site preview" } as L,
   close: { ru: "Закрыть", en: "Close" } as L,
-
-  /* The first screen, before the site: its line to the client is the work's own (data/works.ts, Intro) */
-  intro: {
-    show: { ru: "Показать", en: "Show me" } as L,
-  },
 
   /* Ivan's photo in the corner of the site, and the short menu it opens */
   menu: {

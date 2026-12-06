@@ -43,18 +43,6 @@ export interface StoryChapter {
   anchor?: string;
 }
 
-/*
- * The first screen of a preview: a white page with one short line to the client by name, which opens a question
- * the site answers ("Диляра, я придумал, как…"), and a button that reveals the site. In the client's own language.
- * Shown on the first visit from a browser; without it the preview opens straight on the site.
- */
-export interface Intro {
-  /** one sentence, large on the screen: keep it under about 80 characters */
-  text: string;
-  /** the button; «Показать» / "Show me" when left out */
-  button?: string;
-}
-
 export interface Work {
   id: string;
   /** the client's folder in ../Pitches */
@@ -69,7 +57,6 @@ export interface Work {
   updated: string;
   /** a price agreed for this client; without it the pricing window shows the three options from data/content.ts (prices) */
   pricing?: Pricing;
-  intro?: Intro;
   story?: Story;
   /** built with stand-in pictures: shows a "draft" note */
   placeholders?: boolean;

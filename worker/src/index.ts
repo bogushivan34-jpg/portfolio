@@ -146,13 +146,13 @@ export function parseEnquiry(body: Record<string, unknown>): Enquiry | { error: 
 	return { kind: "enquiry", name, contact, profession: clip(body.profession, LIMITS.profession), needs, message, lang };
 }
 
-/** { kind: "event", event: "show", work: { id, title } }: the only event there is so far. */
-export function parseEvent(body: Record<string, unknown>): { work: { id: string; title: string } } | { error: string } {
-	if (body.event !== "show") return { error: "bad_event" };
+/** { kind: "event", event: "click" | "show", work: { id, title } } */
+export function parseEvent(body: Record<string, unknown>): { event: "click" | "show"; work: { id: string; title: string } } | { error: string } {
+	if (body.event !== "click" && body.event !== "show") return { error: "bad_event" };
 	const w = (body.work ?? {}) as Record<string, unknown>;
 	const id = clip(w.id, 40);
 	if (!WORK_ID.test(id)) return { error: "bad_work" };
-	return { work: { id, title: clip(w.title, LIMITS.workTitle) || id } };
+	return { event: body.event, work: { id, title: clip(w.title, LIMITS.workTitle) || id } };
 }
 
 /** Hands an event to the leads bot. Never throws: the bot is a convenience, the form must not depend on it. */
@@ -281,7 +281,7 @@ async function handleForm(request: Request, env: Env, ctx?: Later): Promise<Resp
 	if (body.kind === "event") {
 		const event = parseEvent(body);
 		if ("error" in event) return json(event, 400, origin);
-		later(tellBot(env, { type: "show", ip, work: event.work }));
+		later(tellBot(env, { type: event.event, ip, work: event.work }));
 		return json({ ok: true }, 200, origin);
 	}
 

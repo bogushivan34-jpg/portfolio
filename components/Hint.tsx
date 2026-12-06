@@ -5,10 +5,10 @@ import type { Feature, Lang } from "@/data/content";
 import "./hint.css";
 
 /*
- * A term with a dashed underline and a short explanation that opens on hover, keyboard focus or tap.
+ * A term with a dotted underline and a short explanation that opens on hover, keyboard focus or tap.
  *
- * The explanation is a native popover (`popover="hint"`): it sits in the browser's top layer, so a card's rounded
- * corners never cut it off, and it closes with Esc or a tap elsewhere. The term is a button that both shows
+ * The explanation is a native popover (`popover="hint"`): it sits in the browser's top layer, so a drawer or
+ * container never cuts it off, and it closes with Esc or a tap elsewhere. The term is a button that both shows
  * interest (`interestfor`: hover, focus, long-press) and opens it on activation (`popovertarget`), so it works on
  * a phone and with a keyboard. Where the browser lacks a piece, this component fills it in itself, with no library:
  *  - no interest invokers: hover and focus open it here, with short delays, and the pointer may move onto the hint;
@@ -41,10 +41,10 @@ export default function Hint({ term, title, children }: { term: ReactNode; title
     // without anchor positioning: above the term (below when there's no room), kept inside the window
     const place = () => {
       const r = btn.getBoundingClientRect();
-      const width = Math.min(300, window.innerWidth - 16);
-      const left = Math.min(Math.max(8, r.left + r.width / 2 - width / 2), window.innerWidth - width - 8);
+      const width = Math.min(270, window.innerWidth - 24);
+      const left = Math.min(Math.max(12, r.left), window.innerWidth - width - 12);
       pop.style.left = `${left}px`;
-      if (r.top > 170) {
+      if (r.top > 130) {
         pop.style.top = "auto";
         pop.style.bottom = `${window.innerHeight - r.top + 8}px`;
       } else {

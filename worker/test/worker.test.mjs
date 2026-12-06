@@ -195,12 +195,19 @@ async function postAndSettle(body, env) {
 	return res;
 }
 
-test("«Показать» goes to the bot only, with the visitor's address", async () => {
-	const res = await postAndSettle({ kind: "event", event: "show", work: { id: "dilyara-soley", title: "Концепция сайта для Диляры Солей" } }, { ...baseEnv, ...LEADS });
+test("first click goes to the bot only, with the visitor's address", async () => {
+	const res = await postAndSettle({ kind: "event", event: "click", work: { id: "dilyara-soley", title: "Концепция сайта для Диляры Солей" } }, { ...baseEnv, ...LEADS });
 	assert.equal(res.status, 200);
 	assert.equal(sent.length, 1, "no email");
 	const [call] = toBot();
 	assert.equal(call.headers["X-Leads-Key"], LEADS.LEADS_KEY);
+	assert.deepEqual(call.body, { type: "click", ip: "1.2.3.4", work: { id: "dilyara-soley", title: "Концепция сайта для Диляры Солей" } });
+});
+
+test("legacy «Показать» event is still forwarded", async () => {
+	const res = await postAndSettle({ kind: "event", event: "show", work: { id: "dilyara-soley", title: "Концепция сайта для Диляры Солей" } }, { ...baseEnv, ...LEADS });
+	assert.equal(res.status, 200);
+	const [call] = toBot();
 	assert.deepEqual(call.body, { type: "show", ip: "1.2.3.4", work: { id: "dilyara-soley", title: "Концепция сайта для Диляры Солей" } });
 });
 
@@ -249,7 +256,7 @@ test("an unreachable bot never breaks the form", async () => {
 		return real(url, init);
 	};
 	assert.equal((await postAndSettle(good, { ...baseEnv, ...LEADS })).status, 200);
-	assert.equal((await postAndSettle({ kind: "event", event: "show", work: { id: "dilyara-soley" } }, { ...baseEnv, ...LEADS })).status, 200);
+	assert.equal((await postAndSettle({ kind: "event", event: "click", work: { id: "dilyara-soley" } }, { ...baseEnv, ...LEADS })).status, 200);
 });
 
 test("feedback is refused without a message, consent or a valid work id", async () => {

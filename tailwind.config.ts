@@ -5,16 +5,16 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#15171a",
-        body: "#3a3f46",
-        muted: "#676d76",
-        line: "#e3e1dc",
-        paper: "#f6f5f1",
-        accent: "#1d5a43",
-        accentSoft: "#e8f1ec",
+        ink: "#111111",
+        body: "#525252",
+        muted: "#737373",
+        line: "rgba(17, 17, 17, 0.14)",
+        paper: "#ffffff",
+        accent: "#111111",
+        accentSoft: "#f3f3f3",
       },
       fontFamily: {
-        sans: ["Inter Variable", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "Roboto", "Arial", "sans-serif"],
+        sans: ['"Helvetica Neue"', "Helvetica", "Arial", "-apple-system", "sans-serif"],
       },
     },
   },

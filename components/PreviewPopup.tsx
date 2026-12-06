@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Plans, { LineIcon, Prepayments, cssVars, useEntrance } from "@/components/Plans";
+import Plans, { Prepayments } from "@/components/Plans";
 import { Lang, form, formatPrice, legalLinks, preview as t, prices, profile, quoted, type Tier } from "@/data/content";
 import type { Work } from "@/data/works";
 import { submitForm } from "@/lib/submit";
@@ -9,60 +9,99 @@ import { submitForm } from "@/lib/submit";
 export type PopupView = "feedback" | "pricing";
 type Status = "idle" | "sending" | "sent" | "failed";
 
-/** ms the card takes to arrive, before the plans in it start coming in */
-const OPEN_MS = 90;
+const tabLabels: Record<PopupView, Record<Lang, string>> = {
+  pricing: { ru: "Стоимость", en: "Pricing" },
+  feedback: { ru: "Отзыв по макету", en: "Feedback" },
+};
 
 const fieldClass =
-  "mt-1.5 w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-[16px] text-ink placeholder:text-muted/70 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
+  "mt-1.5 w-full rounded-none border border-[rgba(17,17,17,0.42)] bg-white px-2.5 py-2 text-[14px] text-[#111111] placeholder:text-[#737373] focus:border-[#111111] focus:outline-none";
+
+const linkClass =
+  "text-[#111111] underline decoration-[rgba(17,17,17,0.42)] decoration-1 underline-offset-[3px] transition-colors hover:decoration-[#111111]";
 
 /*
- * Feedback or pricing, in a card that opens above Ivan's photo in the corner only when the client asks for it.
- * The site stays the page behind it: on a computer it can be scrolled while the card is open, so the client can
- * write as they look. It closes with ✕, Esc or the photo, never on a stray click, so a half-written note isn't lost.
+ * Full-height right-edge architectural drawer for Pricing ("Смета") and Feedback.
+ * On desktop the client's site remains visible and scrollable on the left; on narrow screens
+ * (< 680px) the sheet anchors from top: 48px with a 1px top border.
  */
 export default function PreviewPopup({
   work,
   lang,
   view,
+  onSelect,
   onClose,
 }: {
   work: Work;
   lang: Lang;
   view: PopupView;
+  onSelect: (view: PopupView) => void;
   onClose: () => void;
 }) {
-  const card = useRef<HTMLElement>(null);
+  const sheet = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    card.current?.focus({ preventScroll: true });
-  }, [view]);
+    sheet.current?.focus({ preventScroll: true });
+  }, []);
 
   const title = { feedback: t.feedback.title, pricing: t.pricing.title }[view][lang];
 
   return (
     <aside
-      ref={card}
+      ref={sheet}
       tabIndex={-1}
       role="dialog"
       aria-modal="false"
       aria-label={title}
-      className="note-in fixed inset-x-3 bottom-[72px] z-30 flex max-h-[calc(100dvh-84px)] flex-col rounded-2xl border border-line bg-white shadow-[0_12px_40px_rgba(21,23,26,0.2)] outline-none sm:inset-x-auto sm:bottom-[84px] sm:right-5 sm:max-h-[min(720px,calc(100dvh-104px))] sm:w-[400px]"
+      className="pv-sheet-in fixed bottom-0 right-0 top-12 z-40 flex w-screen flex-col rounded-none border-t border-[#111111] bg-white outline-none min-[681px]:top-0 min-[681px]:w-[min(460px,100vw)] min-[681px]:border-l min-[681px]:border-t-0"
     >
-      <div className="flex shrink-0 items-center gap-2 border-b border-line py-2 pl-5 pr-2">
-        <p className="flex-1 text-[16px] font-semibold text-ink">{title}</p>
+      <div className="flex shrink-0 items-baseline justify-between gap-4 border-b border-[#111111] px-5 pb-3.5 pt-4">
+        <div className="flex gap-3.5 text-[13px]" role="tablist">
+          <button
+            type="button"
+            role="tab"
+            id="pvTabPricing"
+            aria-selected={view === "pricing"}
+            onClick={() => onSelect("pricing")}
+            className={`border-b pb-0.5 transition-colors ${
+              view === "pricing"
+                ? "border-[#111111] text-[#111111]"
+                : "border-transparent text-[#737373] hover:text-[#111111]"
+            }`}
+          >
+            {tabLabels.pricing[lang]}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="pvTabFeedback"
+            aria-selected={view === "feedback"}
+            onClick={() => onSelect("feedback")}
+            className={`border-b pb-0.5 transition-colors ${
+              view === "feedback"
+                ? "border-[#111111] text-[#111111]"
+                : "border-transparent text-[#737373] hover:text-[#111111]"
+            }`}
+          >
+            {tabLabels.feedback[lang]}
+          </button>
+        </div>
         <button
           type="button"
           onClick={onClose}
           aria-label={t.close[lang]}
           title={t.close[lang]}
-          className="flex h-8 w-8 items-center justify-center rounded-md text-[15px] text-muted transition-colors hover:bg-paper hover:text-ink"
+          className="rounded-none px-1.5 py-0.5 text-[15px] leading-none text-[#525252] transition-colors hover:bg-[#111111] hover:text-white"
         >
-          ✕
+          ×
         </button>
       </div>
 
-      {/* data-scroll-box: what the plans measure themselves against as they come in (Plans.tsx) */}
-      <div data-scroll-box className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-6 pt-4">
+      <div
+        role="tabpanel"
+        aria-labelledby={view === "pricing" ? "pvTabPricing" : "pvTabFeedback"}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-5"
+      >
         {view === "pricing" ? <PricingInfo work={work} lang={lang} /> : <Feedback work={work} lang={lang} />}
       </div>
     </aside>
@@ -107,11 +146,11 @@ function Feedback({ work, lang }: { work: Work; lang: Lang }) {
   if (status === "sent") {
     return (
       <div role="status">
-        <p className="text-[22px] font-semibold text-ink">{f.sentTitle[lang]}</p>
-        <p className="mt-3">{f.sentText[lang]}</p>
+        <p className="text-[16px] font-medium text-[#111111]">{f.sentTitle[lang]}</p>
+        <p className="mt-2.5 text-[13.5px] leading-[1.48] text-[#525252]">{f.sentText[lang]}</p>
         <button
           type="button"
-          className="link mt-6"
+          className={`${linkClass} mt-5 text-[13px]`}
           onClick={() => {
             setValues({ message: "", name: values.name, contact: values.contact, website: "" });
             setStatus("idle");
@@ -126,22 +165,27 @@ function Feedback({ work, lang }: { work: Work; lang: Lang }) {
   if (status === "failed") {
     return (
       <div role="alert">
-        <p className="text-[22px] font-semibold text-ink">{f.failTitle[lang]}</p>
-        <p className="mt-3">{f.failText[lang]}</p>
-        <pre className="mt-5 whitespace-pre-wrap rounded-lg bg-paper p-4 font-sans text-[15px] leading-[1.55] text-ink">
+        <p className="text-[16px] font-medium text-[#111111]">{f.failTitle[lang]}</p>
+        <p className="mt-2.5 text-[13.5px] leading-[1.48] text-[#525252]">{f.failText[lang]}</p>
+        <pre className="mt-4 whitespace-pre-wrap rounded-none border border-[rgba(17,17,17,0.14)] bg-white p-3 font-sans text-[13px] leading-[1.48] text-[#111111]">
           {plainText}
         </pre>
-        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-          <a href={`${profile.telegramUrl}?text=${encodeURIComponent(plainText)}`} target="_blank" rel="noopener noreferrer" className="btn">
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-[13px]">
+          <a
+            href={`${profile.telegramUrl}?text=${encodeURIComponent(plainText)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pv-btn-ink"
+          >
             {form.viaTelegram[lang]}
           </a>
           <a
             href={`mailto:${profile.email}?subject=${encodeURIComponent(f.mailSubject[lang])}&body=${encodeURIComponent(plainText)}`}
-            className="link"
+            className={linkClass}
           >
             {form.viaEmail[lang]}
           </a>
-          <button type="button" onClick={() => setStatus("idle")} className="text-[15px] text-muted hover:text-ink">
+          <button type="button" onClick={() => setStatus("idle")} className="text-[#737373] hover:text-[#111111]">
             {form.back[lang]}
           </button>
         </div>
@@ -150,11 +194,13 @@ function Feedback({ work, lang }: { work: Work; lang: Lang }) {
   }
 
   return (
-    <form onSubmit={submit}>
-      <p className="text-[16px] leading-[1.55]">{f.lead[lang]}</p>
+    <form onSubmit={submit} className="grid gap-4">
+      <p className="m-0 text-[13.5px] leading-[1.48] text-[#525252]">{f.lead[lang]}</p>
 
-      <label className="mt-6 block text-[15px] font-medium text-ink">
-        {f.message[lang]} <span className="text-accent" aria-hidden="true">*</span>
+      <label className="grid gap-0 text-[12.5px] text-[#111111]">
+        <span>
+          {f.message[lang]} <span aria-hidden="true">*</span>
+        </span>
         <textarea
           required
           rows={6}
@@ -166,12 +212,17 @@ function Feedback({ work, lang }: { work: Work; lang: Lang }) {
         />
       </label>
 
-      <label className="mt-5 block text-[15px] font-medium text-ink">
-        {f.name[lang]} <span className="font-normal text-muted">· {f.optional[lang]}</span>
+      <label className="grid gap-0 text-[12.5px] text-[#111111]">
+        <span>
+          {f.name[lang]} <span className="text-[#737373]">· {f.optional[lang]}</span>
+        </span>
         <input maxLength={120} autoComplete="name" value={values.name} onChange={set("name")} className={fieldClass} />
       </label>
-      <label className="mt-5 block text-[15px] font-medium text-ink">
-        {f.contact[lang]} <span className="font-normal text-muted">· {f.optional[lang]}</span>
+
+      <label className="grid gap-0 text-[12.5px] text-[#111111]">
+        <span>
+          {f.contact[lang]} <span className="text-[#737373]">· {f.optional[lang]}</span>
+        </span>
         <input
           maxLength={120}
           placeholder={f.contactHint[lang]}
@@ -182,32 +233,43 @@ function Feedback({ work, lang }: { work: Work; lang: Lang }) {
       </label>
 
       {/* Honeypot: hidden from people, bots fill it in */}
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={set("website")} className="hidden" aria-hidden="true" />
+      <input
+        type="text"
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        value={values.website}
+        onChange={set("website")}
+        className="hidden"
+        aria-hidden="true"
+      />
 
-      <label className="mt-5 flex cursor-pointer items-start gap-3 text-[14px] leading-[1.5]">
+      <label className="flex cursor-pointer items-start gap-2 text-[12px] leading-[1.35] text-[#525252]">
         <input
           type="checkbox"
           required
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-[3px] h-4 w-4 shrink-0 accent-[#1d5a43]"
+          className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded-none accent-[#111111]"
         />
         <span>
           {form.consentBefore[lang]}
-          <a href="/consent" target="_blank" className="underline underline-offset-2 hover:text-ink">
+          <a href="/consent" target="_blank" className={linkClass}>
             {form.consentLink[lang]}
           </a>
           {form.consentMiddle[lang]}
-          <a href="/privacy" target="_blank" className="underline underline-offset-2 hover:text-ink">
+          <a href="/privacy" target="_blank" className={linkClass}>
             {form.privacyLink[lang]}
           </a>
           {form.consentAfter[lang]}
         </span>
       </label>
 
-      <button type="submit" disabled={status === "sending"} className="btn mt-6 disabled:opacity-60">
-        {status === "sending" ? f.sending[lang] : f.submit[lang]}
-      </button>
+      <div>
+        <button type="submit" disabled={status === "sending"} className="pv-btn-ink">
+          {status === "sending" ? f.sending[lang] : f.submit[lang]}
+        </button>
+      </div>
     </form>
   );
 }
@@ -216,8 +278,6 @@ function PricingInfo({ work, lang }: { work: Work; lang: Lang }) {
   const p = t.pricing;
   /* a price agreed for this client; without it, the three standard plans */
   const pricing = work.pricing;
-  const [head, headView] = useEntrance<HTMLDivElement>();
-  const [foot, footView, footLate] = useEntrance<HTMLDivElement>();
 
   const telegramText = `${p.telegramText[lang]}${work.title[lang]} (ivanbogush.ru/works/${work.id})`;
   const telegram = (text: string) => `${profile.telegramUrl}?text=${encodeURIComponent(text)}`;
@@ -226,113 +286,88 @@ function PricingInfo({ work, lang }: { work: Work; lang: Lang }) {
 
   return (
     <div>
-      <div ref={head} data-view={headView} style={cssVars({ "--t": `${OPEN_MS}ms` })}>
-        {pricing ? (
-          <>
-            <div className="pr-rise rounded-xl bg-paper p-5">
-              <p className="label">{p.priceLabel[lang]}</p>
-              {pricing.price ? (
-                <p className="num mt-2 text-[28px] leading-tight">{pricing.price[lang]}</p>
-              ) : (
-                <p className="mt-2 text-[16px] leading-[1.55] text-ink">{p.priceOnCall[lang]}</p>
-              )}
-              {pricing.timeline && (
-                <>
-                  <p className="label mt-5">{p.timelineLabel[lang]}</p>
-                  <p className="mt-2 text-ink">{pricing.timeline[lang]}</p>
-                </>
-              )}
-            </div>
-
-            <p className="label pr-rise mt-7" style={cssVars({ "--d": "80ms" })}>
-              {p.includesLabel[lang]}
-            </p>
-            <ul className="mt-3 space-y-3">
-              {pricing.includes.map((item, j) => (
-                <li key={j} className="pr-line flex gap-3 text-[15px] leading-[1.5]" style={cssVars({ "--j": j })}>
-                  <LineIcon />
-                  <span>{item[lang]}</span>
-                </li>
-              ))}
-            </ul>
-          </>
-        ) : (
-          <p className="label pr-rise">{p.optionsLabel[lang]}</p>
-        )}
-      </div>
-
-      {!pricing && (
-        <div className="mt-3">
-          <Plans lang={lang} cta={p.choose[lang]} hrefFor={choose} delay={OPEN_MS + 70} />
+      {pricing ? (
+        <div className="est-custom">
+          <p className="est-custom-label">{p.priceLabel[lang]}</p>
+          {pricing.price ? (
+            <p className="est-custom-price">{pricing.price[lang]}</p>
+          ) : (
+            <p className="est-custom-note">{p.priceOnCall[lang]}</p>
+          )}
+          {pricing.timeline && (
+            <>
+              <p className="est-custom-sub">{p.timelineLabel[lang]}</p>
+              <p className="m-0 text-[13.5px] leading-[1.4] text-[#111111]">{pricing.timeline[lang]}</p>
+            </>
+          )}
+          <p className="est-custom-sub">{p.includesLabel[lang]}</p>
+          <ul className="est-features !mb-0">
+            {pricing.includes.map((item, j) => (
+              <li key={j}>
+                <span>{item[lang]}</span>
+              </li>
+            ))}
+          </ul>
         </div>
+      ) : (
+        <>
+          <div className="est-intro">
+            <span>{p.optionsLabel[lang]}</span>
+            <span>{lang === "ru" ? "Нажмите на вариант или «Выбрать»" : "Click an option or “Choose”"}</span>
+          </div>
+          <Plans lang={lang} hrefFor={choose} />
+        </>
       )}
 
-      <div ref={foot} data-view={footView} style={cssVars({ "--t": footLate ? "0ms" : `${OPEN_MS + 400}ms` })}>
-        {!pricing && <p className="pr-rise mt-3 text-[14px] leading-[1.5] text-muted">{prices.domainNote[lang]}</p>}
+      {/* Off-axis arthaus ledger: steps, 1/3 prepayment table, official self-employed details, domain note */}
+      <div className="est-ledger">
+        <p className="est-ledger-title">{p.stepsLabel[lang]}</p>
+        <ol className="est-steps">
+          {p.steps.map((step, idx) => {
+            const list = step.prepayment && !pricing;
+            return (
+              <li key={idx}>
+                {idx + 1}. {step.text[lang]}
+                {list && ":"}
+                {list && <Prepayments lang={lang} />}
+              </li>
+            );
+          })}
+        </ol>
 
-        <div className="pr-rise" style={cssVars({ "--d": "70ms" })}>
-          <p className="label mt-7">{p.stepsLabel[lang]}</p>
-          <ol className="mt-3 space-y-3">
-            {p.steps.map((step, idx) => {
-              // a price agreed for this client has no plans to list
-              const list = step.prepayment && !pricing;
-              return (
-                <li key={idx} className="flex gap-3 text-[16px] leading-[1.5]">
-                  <span className="num w-4 shrink-0 text-[15px] text-accent">{idx + 1}</span>
-                  <div className="min-w-0 flex-1">
-                    {step.text[lang]}
-                    {list && ":"}
-                    {list && <Prepayments lang={lang} />}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-
-          {/* the steps ask the client to pay first: what they can check about who they pay (content.ts, official) */}
-          <p className="label mt-7">{p.official.label[lang]}</p>
-          <ul className="mt-3 space-y-3">
-            <li className="pr-line flex gap-3 text-[15px] leading-[1.5]" style={cssVars({ "--j": 0 })}>
-              <LineIcon name="access" />
-              <span>
-                {p.official.status[lang]} {profile.inn}.{" "}
-                <a href={profile.statusCheckUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-ink">
-                  {p.official.check[lang]}
-                </a>
-              </span>
-            </li>
-            <li className="pr-line flex gap-3 text-[15px] leading-[1.5]" style={cssVars({ "--j": 1 })}>
-              <LineIcon name="pay" />
-              <span>{p.official.pay[lang]}</span>
-            </li>
-            <li className="pr-line flex gap-3 text-[15px] leading-[1.5]" style={cssVars({ "--j": 2 })}>
-              <LineIcon />
-              <span>{p.official.receipt[lang]}</span>
-            </li>
-          </ul>
-
-          <p className="label mt-8">{p.contactLabel[lang]}</p>
-          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <a href={telegram(telegramText)} target="_blank" rel="noopener noreferrer" className="btn">
-              {p.telegramCta[lang]}
+        <div className="est-official">
+          <span>
+            {p.official.status[lang]} {profile.inn}.{" "}
+            <a href={profile.statusCheckUrl} target="_blank" rel="noopener noreferrer">
+              {p.official.check[lang]}
             </a>
-            <a href={`mailto:${profile.email}`} className="link">
-              {profile.email}
-            </a>
-            <a href={profile.phoneHref} className="link whitespace-nowrap">
-              {profile.phone}
-            </a>
-          </div>
-
-          <p className="mt-8 flex flex-wrap gap-x-5 gap-y-1 border-t border-line pt-5 text-[14px] text-muted">
-            {legalLinks.slice(0, 2).map((item) => (
-              <a key={item.href} href={item.href} target="_blank" className="underline underline-offset-2 hover:text-ink">
-                {item.label[lang]}
-              </a>
-            ))}
-          </p>
+          </span>
+          <span>{p.official.pay[lang]}</span>
+          <span>{p.official.receipt[lang]}</span>
+          {!pricing && <span>{prices.domainNote[lang]}</span>}
         </div>
       </div>
+
+      <div className="est-contact">
+        <a href={telegram(telegramText)} target="_blank" rel="noopener noreferrer" className="pv-btn-ink">
+          {p.telegramCta[lang]} ↗
+        </a>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href={profile.phoneHref} className="whitespace-nowrap">
+          {profile.phone}
+        </a>
+        <a href="/" target="_blank" rel="noopener">
+          {t.menu.home[lang]} ↗
+        </a>
+      </div>
+
+      <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-[rgba(17,17,17,0.14)] pt-3 text-[12px] text-[#737373]">
+        {legalLinks.slice(0, 2).map((item) => (
+          <a key={item.href} href={item.href} target="_blank" className={`${linkClass} !text-[#737373] hover:!text-[#111111]`}>
+            {item.label[lang]}
+          </a>
+        ))}
+      </p>
     </div>
   );
 }

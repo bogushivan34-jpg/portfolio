@@ -166,6 +166,13 @@ $domain {
 			header_up Host $upstream
 			transport http {
 				tls_server_name $upstream
+				# HTTP/1.1 avoids head-of-line stalling across all visitors if one upstream socket drops packets;
+				# bounded timeouts keep a wedged upstream socket from hanging requests for minutes.
+				versions 1.1
+				dial_timeout 5s
+				response_header_timeout 15s
+				read_timeout 30s
+				write_timeout 15s
 			}
 
 			# Cloudflare sees only this server's address. The visitor's goes along, signed with the relay key, so the

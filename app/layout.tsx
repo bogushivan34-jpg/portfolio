@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-// Inter is served from this site (the @fontsource package), so the build never depends on Google Fonts.
-import "@fontsource-variable/inter/wght.css";
 import "./globals.css";
 import { siteCard } from "@/lib/cards";
 
@@ -39,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ru">
-      <body className="font-sans antialiased">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
