@@ -23,7 +23,7 @@ const linkClass =
 /*
  * Full-height right-edge architectural drawer for Pricing ("Смета") and Feedback.
  * On desktop the client's site remains visible and scrollable on the left; on narrow screens
- * (< 680px) the sheet anchors from top: 48px with a 1px top border.
+ * (< 680px) the sheet anchors from top: 48px with a soft elevation shadow.
  */
 export default function PreviewPopup({
   work,
@@ -53,9 +53,9 @@ export default function PreviewPopup({
       role="dialog"
       aria-modal="false"
       aria-label={title}
-      className="pv-sheet-in fixed bottom-0 right-0 top-12 z-40 flex w-screen flex-col rounded-none border-t border-[#111111] bg-white outline-none min-[681px]:top-0 min-[681px]:w-[min(460px,100vw)] min-[681px]:border-l min-[681px]:border-t-0"
+      className="pv-sheet-in fixed bottom-0 right-0 top-12 z-40 flex w-screen flex-col rounded-none bg-white shadow-[0_-8px_32px_rgba(17,17,17,0.12)] outline-none min-[681px]:top-0 min-[681px]:w-[min(460px,100vw)] min-[681px]:shadow-[-12px_0_36px_rgba(17,17,17,0.10),-2px_0_8px_rgba(17,17,17,0.04)]"
     >
-      <div className="flex shrink-0 items-baseline justify-between gap-4 border-b border-[#111111] px-5 pb-3.5 pt-4">
+      <div className="flex shrink-0 items-baseline justify-between gap-4 px-5 pb-3.5 pt-4">
         <div className="flex gap-3.5 text-[13px]" role="tablist">
           <button
             type="button"

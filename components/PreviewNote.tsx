@@ -55,7 +55,7 @@ const iconButton =
 
 /*
  * Curator's margin slip in the corner of the site above the dock bar: sharp 0px edges,
- * pure #ffffff surface, 1px #111111 border + 1px #ffffff outline, zero shadow.
+ * pure #ffffff surface, borderless with a soft drop shadow.
  * Folds into a single hairline strip on demand or on mobile.
  */
 export default function PreviewNote({
@@ -89,7 +89,7 @@ export default function PreviewNote({
   return (
     <section
       aria-label={`${n.note[lang]} ${ariaCounter}`}
-      className="note-in pointer-events-auto w-full max-w-[calc(100vw-24px)] rounded-none border border-[#111111] bg-white outline outline-1 outline-white sm:w-[336px]"
+      className="note-in pointer-events-auto w-full max-w-[calc(100vw-24px)] rounded-none bg-white shadow-[0_10px_30px_rgba(17,17,17,0.12),0_1px_3px_rgba(17,17,17,0.06)] sm:w-[336px]"
     >
       <div
         className={`flex items-center justify-between gap-2 pl-3 pr-2 text-[12px] leading-[1.2] text-[#737373] tabular-nums ${

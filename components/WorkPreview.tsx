@@ -268,7 +268,7 @@ export default function WorkPreview({ work }: { work: Work }) {
         <div
           role="toolbar"
           aria-label={t.menu.open[lang]}
-          className="pointer-events-auto inline-flex items-stretch justify-between rounded-none border border-[#111111] bg-white text-[12.5px] leading-none outline outline-1 outline-white min-[681px]:justify-start"
+          className="pointer-events-auto inline-flex items-stretch justify-between rounded-none bg-white text-[12.5px] leading-none shadow-[0_10px_30px_rgba(17,17,17,0.12),0_1px_3px_rgba(17,17,17,0.06)] min-[681px]:justify-start"
         >
           <div className="inline-flex shrink-0 items-center gap-2 border-r border-[rgba(17,17,17,0.14)] p-1 text-[#111111] min-[681px]:pr-2.5">
             {/* eslint-disable-next-line @next/next/no-img-element */}
