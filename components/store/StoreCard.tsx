@@ -170,18 +170,22 @@ export default function StoreCard({
     reduce.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let alive = true;
     let io: IntersectionObserver | null = null;
+    let near: IntersectionObserver | null = null;
     let timer = 0;
 
-    loadLottie().then((lottie) => {
-      const box = glyphRef.current;
-      if (!alive || !box) return;
-      const a = lottie.loadAnimation({
-        container: box,
-        renderer: "svg",
-        loop: false,
-        autoplay: false,
-        path: `/lottie/${item.id}.json`,
-        rendererSettings: { preserveAspectRatio: "xMidYMid meet" },
+    // The player and its JSON are fetched only when the tile comes near the screen: fourteen tiles would otherwise
+    // each ask for their file while the page is still loading, and none of it is seen yet.
+    const start = () =>
+      loadLottie().then((lottie) => {
+        const box = glyphRef.current;
+        if (!alive || !box) return;
+        const a = lottie.loadAnimation({
+          container: box,
+          renderer: "svg",
+          loop: false,
+          autoplay: false,
+          path: `/lottie/${item.id}.json`,
+          rendererSettings: { preserveAspectRatio: "xMidYMid meet" },
       });
       anim.current = a;
       a.addEventListener("complete", () => {
@@ -209,9 +213,24 @@ export default function StoreCard({
       });
     });
 
+    if (slotRef.current && typeof IntersectionObserver !== "undefined") {
+      near = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          near?.disconnect();
+          start();
+        },
+        { rootMargin: "200px" },
+      );
+      near.observe(slotRef.current);
+    } else {
+      start();
+    }
+
     return () => {
       alive = false;
       io?.disconnect();
+      near?.disconnect();
       window.clearTimeout(timer);
       window.clearTimeout(P.timer);
       cancelAnimationFrame(P.raf);

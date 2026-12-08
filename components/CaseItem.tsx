@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Picture from "@/components/Picture";
 import { CaseRecord, Lang, briefLabels } from "@/data/content";
 
 export default function CaseItem({ item, lang }: { item: CaseRecord; lang: Lang }) {
@@ -8,6 +8,14 @@ export default function CaseItem({ item, lang }: { item: CaseRecord; lang: Lang 
   const proofs = details?.proofs;
   const bodyRows = table ? table.rows.filter((row) => !row.isTotal) : [];
   const totalRows = table ? table.rows.filter((row) => row.isTotal) : [];
+  /* how wide each picture is drawn, so the browser picks a file of that width and no bigger */
+  const sizes = {
+    "cols-1": "(max-width: 780px) 92vw, 820px",
+    "cols-2": "(max-width: 780px) 46vw, 520px",
+    "cols-3": "(max-width: 780px) 46vw, 340px",
+    "cols-4": "(max-width: 780px) 46vw, 255px",
+    "asym-3": "(max-width: 780px) 92vw, 1040px",
+  }[item.artifactsLayout];
 
   return (
     <article className="case" id={item.id}>
@@ -144,13 +152,13 @@ export default function CaseItem({ item, lang }: { item: CaseRecord; lang: Lang 
       <div className={`artifacts ${item.artifactsLayout}`}>
         {item.artifacts.map((shot) => (
           <figure key={shot.src}>
-            <Image
+            <Picture
               src={shot.src}
               alt={shot.alt[lang]}
               width={shot.width}
               height={shot.height}
+              sizes={sizes}
               priority={shot.priority}
-              loading={shot.priority ? undefined : "lazy"}
             />
             <figcaption>{shot.caption[lang]}</figcaption>
           </figure>

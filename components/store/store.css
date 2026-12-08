@@ -137,6 +137,9 @@
 .store-info {
   position: relative;
   z-index: 1;
+  /* the tile's full height, so a button sits level with its neighbours whatever the title's length */
+  flex: 1 1 auto;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -154,6 +157,7 @@
 
 .store-sub {
   margin-top: 4px;
+  margin-bottom: 14px;
   font-size: 14.5px;
   line-height: 1.45;
   color: #676d76;
@@ -164,7 +168,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  margin-top: 14px;
+  margin-top: auto;
   border-radius: 999px;
   background: color-mix(in srgb, var(--c2) 10%, #f1f1f4);
   padding: 7px 15px;
@@ -333,6 +337,18 @@
   z-index: 50;
 }
 
+/* The cart hangs over the bottom right corner, so the page keeps its last rows clear of it: on a phone the
+   bottom tile's button would otherwise be under the cart. */
+.services-main {
+  padding-bottom: 120px;
+}
+
+@media (min-width: 768px) {
+  .services-main {
+    padding-bottom: 160px;
+  }
+}
+
 @media (min-width: 768px) {
   .cart {
     right: 28px;
@@ -362,6 +378,15 @@
     width: 96px;
     height: 96px;
     border-radius: 30px;
+  }
+}
+
+/* On a phone the cart is smaller, so it covers less of the tiles it passes over. */
+@media (max-width: 639px) {
+  .cart-btn {
+    width: 66px;
+    height: 66px;
+    border-radius: 22px;
   }
 }
 

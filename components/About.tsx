@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Picture from "@/components/Picture";
 import { Lang, about, profile } from "@/data/content";
 
 export default function About({ lang }: { lang: Lang }) {
@@ -10,12 +10,12 @@ export default function About({ lang }: { lang: Lang }) {
       </header>
 
       <figure className="about-media">
-        <Image
+        <Picture
           src={profile.portrait}
           alt={profile.name[lang]}
           width={912}
           height={1164}
-          loading="lazy"
+          sizes="(max-width: 780px) 240px, 380px"
         />
       </figure>
 

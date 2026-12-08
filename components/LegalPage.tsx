@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
-import { hero, legalLinks, profile } from "@/data/content";
+import Breadcrumb from "@/components/Breadcrumb";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
+import JsonLd from "@/components/JsonLd";
+import { profile } from "@/data/content";
+import { breadcrumb, webPage } from "@/lib/jsonld";
 
 export interface LegalSection {
   title: string;
@@ -15,33 +20,37 @@ export const requisites: string[] = [
   "Сайт: ivanbogush.ru",
 ];
 
-/* A plain document page: the offer, payment terms, privacy policy and consent text, in Russian only. */
+/*
+ * A plain document page: the offer, payment terms, privacy policy and consent text, in Russian only.
+ *
+ * Every document now sits in the site's own frame: the same header as the other pages, a trail back to the home
+ * page, and the footer with the rest of the documents. Before, a reader who opened the offer from a search engine
+ * landed on a page whose only way out was the browser's back button.
+ */
 export default function LegalPage({
   title,
   edition,
   intro,
   sections,
+  path,
 }: {
   title: string;
   edition: string;
   intro: ReactNode;
   sections: LegalSection[];
+  /** the page's address, for its canonical and its structured data */
+  path: string;
 }) {
   return (
     <div className="page-shell">
-      <header className="topbar">
-        <a href="/" className="topbar-brand">
-          {hero.brandLine.ru}
-        </a>
-        <nav aria-label="Навигация">
-          <a href="/">На главную</a>
-          <a href={profile.telegramUrl} target="_blank" rel="noopener noreferrer">
-            Telegram ↗
-          </a>
-        </nav>
-      </header>
+      <JsonLd data={webPage("ru", path, title)} />
+      <JsonLd data={breadcrumb("ru", [{ name: title, path }])} />
 
-      <main className="legal-main">
+      <Header lang="ru" page="legal" />
+
+      <main id="main" className="legal-main">
+        <Breadcrumb lang="ru" current={title} />
+
         <h1>{title}</h1>
         <p className="legal-edition">{edition}</p>
         <p className="legal-intro">{intro}</p>
@@ -58,24 +67,9 @@ export default function LegalPage({
             </section>
           ))}
         </div>
-
       </main>
 
-      <footer className="legal-foot">
-        <div className="legal-links">
-          {legalLinks.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label.ru}
-            </a>
-          ))}
-          <a href="/consent">Согласие на обработку</a>
-        </div>
-        <p style={{ margin: 0 }}>
-          {profile.legalName.ru}, {profile.taxStatus.ru} · ИНН {profile.inn} ·{" "}
-          <a href={profile.phoneHref}>{profile.phone}</a> ·{" "}
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        </p>
-      </footer>
+      <Footer lang="ru" />
     </div>
   );
 }

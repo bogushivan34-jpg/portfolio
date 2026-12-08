@@ -1,0 +1,386 @@
+{
+  "/images/artlogos_academ.jpg": {
+    "width": 1601,
+    "height": 952,
+    "variants": [
+      800,
+      1200,
+      1600,
+      1601
+    ]
+  },
+  "/images/artlogos_catchvibe.jpg": {
+    "width": 1622,
+    "height": 950,
+    "variants": [
+      800,
+      1200,
+      1600,
+      1622
+    ]
+  },
+  "/images/artlogos_chords_hint.jpg": {
+    "width": 1617,
+    "height": 941,
+    "variants": [
+      800,
+      1200,
+      1600,
+      1617
+    ]
+  },
+  "/images/artlogos_contact_form.jpg": {
+    "width": 1600,
+    "height": 938,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/artlogos_guess_note.jpg": {
+    "width": 1598,
+    "height": 961,
+    "variants": [
+      800,
+      1200,
+      1598
+    ]
+  },
+  "/images/artlogos_page1.jpg": {
+    "width": 1631,
+    "height": 958,
+    "variants": [
+      800,
+      1200,
+      1600,
+      1631
+    ]
+  },
+  "/images/artlogos_reviews.jpg": {
+    "width": 1565,
+    "height": 931,
+    "variants": [
+      800,
+      1200,
+      1565
+    ]
+  },
+  "/images/bikamz_poster.jpg": {
+    "width": 1800,
+    "height": 1274,
+    "variants": [
+      800,
+      1200,
+      1600,
+      1800
+    ]
+  },
+  "/images/ivan_bogush.jpg": {
+    "width": 912,
+    "height": 1164,
+    "variants": [
+      800,
+      912
+    ]
+  },
+  "/images/ivan_bogush_avatar.jpg": {
+    "width": 132,
+    "height": 132,
+    "variants": [
+      132
+    ]
+  },
+  "/images/photo_assk_jumps.jpg": {
+    "width": 683,
+    "height": 1024,
+    "variants": [
+      683
+    ]
+  },
+  "/images/photo_assk_volleyball.jpg": {
+    "width": 1024,
+    "height": 683,
+    "variants": [
+      800,
+      1024
+    ]
+  },
+  "/images/photo_festival.jpg": {
+    "width": 683,
+    "height": 1024,
+    "variants": [
+      683
+    ]
+  },
+  "/images/photo_hockey_uni_2022.jpg": {
+    "width": 1024,
+    "height": 683,
+    "variants": [
+      800,
+      1024
+    ]
+  },
+  "/images/photo_stadium_zelenograd.jpg": {
+    "width": 1024,
+    "height": 683,
+    "variants": [
+      800,
+      1024
+    ]
+  },
+  "/images/photo_vertical_pair.jpg": {
+    "width": 1800,
+    "height": 1274,
+    "variants": [
+      800,
+      1200,
+      1600,
+      1800
+    ]
+  },
+  "/images/prodostoyanie_hall_davul.jpg": {
+    "width": 1600,
+    "height": 950,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/prodostoyanie_hall_kemanche.jpg": {
+    "width": 1600,
+    "height": 950,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/prodostoyanie_hall_saz.jpg": {
+    "width": 1600,
+    "height": 950,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/prodostoyanie_metrica_sources.jpg": {
+    "width": 1600,
+    "height": 1328,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/prodostoyanie_metrica_urls.jpg": {
+    "width": 1600,
+    "height": 729,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/prodostoyanie_metrica_visitors.jpg": {
+    "width": 1600,
+    "height": 877,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/prodostoyanie_museum.jpg": {
+    "width": 1600,
+    "height": 950,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/prodostoyanie_school.jpg": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/reviews/darya.jpg": {
+    "width": 480,
+    "height": 322,
+    "variants": [
+      480
+    ]
+  },
+  "/images/reviews/katya.jpg": {
+    "width": 480,
+    "height": 362,
+    "variants": [
+      480
+    ]
+  },
+  "/images/reviews/maksim.jpg": {
+    "width": 480,
+    "height": 939,
+    "variants": [
+      480
+    ]
+  },
+  "/images/reviews/maria.jpg": {
+    "width": 480,
+    "height": 1206,
+    "variants": [
+      480
+    ]
+  },
+  "/images/reviews/natalya.jpg": {
+    "width": 434,
+    "height": 393,
+    "variants": [
+      434
+    ]
+  },
+  "/images/site_card.jpg": {
+    "width": 1200,
+    "height": 630,
+    "variants": [
+      800,
+      1200
+    ]
+  },
+  "/images/southern_sky_booklet_cover.jpg": {
+    "width": 348,
+    "height": 750,
+    "variants": [
+      348
+    ]
+  },
+  "/images/southern_sky_booklet_spread.jpg": {
+    "width": 1064,
+    "height": 750,
+    "variants": [
+      800,
+      1064
+    ]
+  },
+  "/images/southern_sky_flyers.jpg": {
+    "width": 1800,
+    "height": 1274,
+    "variants": [
+      800,
+      1200,
+      1600,
+      1800
+    ]
+  },
+  "/images/southern_sky_site.jpg": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/trouvere_carousel.jpg": {
+    "width": 1800,
+    "height": 1274,
+    "variants": [
+      800,
+      1200,
+      1600,
+      1800
+    ]
+  },
+  "/images/trouvere_discord.jpg": {
+    "width": 1600,
+    "height": 900,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/trouvere_lesson.jpg": {
+    "width": 1270,
+    "height": 760,
+    "variants": [
+      800,
+      1200,
+      1270
+    ]
+  },
+  "/images/trouvere_metrica_entry.jpg": {
+    "width": 1600,
+    "height": 663,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/trouvere_metrica_sources.jpg": {
+    "width": 1600,
+    "height": 1394,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/trouvere_metrica_urls.jpg": {
+    "width": 1600,
+    "height": 663,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/trouvere_metrica_visitors.jpg": {
+    "width": 1600,
+    "height": 877,
+    "variants": [
+      800,
+      1200,
+      1600
+    ]
+  },
+  "/images/trouvere_mobile_lesson.jpg": {
+    "width": 780,
+    "height": 1688,
+    "variants": [
+      780
+    ]
+  },
+  "/images/trouvere_mobile_songs.jpg": {
+    "width": 780,
+    "height": 1688,
+    "variants": [
+      780
+    ]
+  },
+  "/images/trouvere_mobile_village.jpg": {
+    "width": 780,
+    "height": 1688,
+    "variants": [
+      780
+    ]
+  },
+  "/images/trouvere_reels.jpg": {
+    "width": 1800,
+    "height": 1274,
+    "variants": [
+      800,
+      1200,
+      1600,
+      1800
+    ]
+  }
+}

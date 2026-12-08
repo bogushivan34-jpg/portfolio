@@ -143,8 +143,8 @@ export const hero = {
     en: "Ivan Bogush · websites, content, acquisition",
   } as L,
   title: {
-    ru: "Помогаю небольшим проектам находить клиентов — и считаю, что сработало",
-    en: "I help small projects find customers — and measure what worked",
+    ru: "Помогаю небольшим проектам находить клиентов - и считаю, что сработало",
+    en: "I help small projects find customers - and measure what worked",
   } as L,
   lead: {
     ru: "Делаю сайт, контент и каналы привлечения как одну систему: человек узнаёт о вас, понимает, чем вы полезны, и записывается или платит. Сначала проверяю всё на собственном продукте: у Trouvère больше 100 платящих подписчиков без платной рекламы.",
@@ -182,16 +182,16 @@ export const caseItems: CaseRecord[] = [
     link: { label: "trouvere.app", url: "https://trouvere.app" },
     brief: {
       task: {
-        ru: "Найти первых платящих пользователей для веб-приложения, которое учит взрослых новичков слышать музыку, без рекламного бюджета — только контентом и собственными каналами.",
-        en: "Find the first paying users for a web app that teaches adult beginners to hear music, with no ad budget — using only content and owned channels.",
+        ru: "Найти первых платящих пользователей для веб-приложения, которое учит взрослых новичков слышать музыку, без рекламного бюджета - только контентом и собственными каналами.",
+        en: "Find the first paying users for a web app that teaches adult beginners to hear music, with no ad budget - using only content and owned channels.",
       },
       done: {
         ru: "Собрал бренд с нуля (имя, маскот Wren, шаблоны роликов), открыл первый урок без регистрации и скачивания, запустил Reels с тестами на слух, полезные Telegram-боты (расписание пар и поиск карт) и сообщество в Discord для удержания привычки.",
         en: "Built the brand from scratch (name, Wren mascot, video templates), opened the first lesson with no sign-up or download, launched Reels with ear tests, useful Telegram bots (class timetables and map lookup), and a Discord community for habit retention.",
       },
       result: {
-        ru: "113\u00a0платящих подписчиков сейчас и 156\u00a0оплат за полгода при нулевых расходах на рекламу — привлечение стоило ~3\u00a0000\u00a0₽ на хостинг и домены при подписке 299\u00a0₽/мес.",
-        en: "113 paying subscribers now and 156 payments in six months with zero ad spend — acquisition cost ~3,000 ₽ for hosting and domains at 299 ₽/month.",
+        ru: "113\u00a0платящих подписчиков сейчас и 156\u00a0оплат за полгода при нулевых расходах на рекламу - привлечение стоило ~3\u00a0000\u00a0₽ на хостинг и домены при подписке 299\u00a0₽/мес.",
+        en: "113 paying subscribers now and 156 payments in six months with zero ad spend - acquisition cost ~3,000 ₽ for hosting and domains at 299 ₽/month.",
       },
     },
     ledger: {
@@ -233,10 +233,10 @@ export const caseItems: CaseRecord[] = [
         },
         {
           ru: [
-            { text: "~40\u00a0подписчиков в Instagram* при 113\u00a0платящих — каждый канал ведёт прямо в продукт · расходы ~3\u00a0000\u00a0₽ / 6\u00a0мес" },
+            { text: "~40\u00a0подписчиков в Instagram* при 113\u00a0платящих - каждый канал ведёт прямо в продукт · расходы ~3\u00a0000\u00a0₽ / 6\u00a0мес" },
           ],
           en: [
-            { text: "~40 Instagram* followers with 113 paying subscribers — every channel leads straight into the product · costs ~3,000 ₽ / 6 mo" },
+            { text: "~40 Instagram* followers with 113 paying subscribers - every channel leads straight into the product · costs ~3,000 ₽ / 6 mo" },
           ],
         },
       ],
@@ -355,12 +355,12 @@ export const caseItems: CaseRecord[] = [
         en: "The school teaches in person in Simeiz and online. It needed a site that clearly explains to parents and adults what sets it apart and lets them book a trial lesson or pay right away.",
       },
       done: {
-        ru: "Вывел позиционирование из названия («Логос» — академическая база преподавателей, «Арт» — свобода музыки дома), встроил тренажёр «Угадай ноту» и подсказку аккордов прямо на страницу, собрал 17\u00a0отзывов, запись на пробный урок и онлайн-оплату пакетов.",
+        ru: "Вывел позиционирование из названия («Логос» - академическая база преподавателей, «Арт» - свобода музыки дома), встроил тренажёр «Угадай ноту» и подсказку аккордов прямо на страницу, собрал 17\u00a0отзывов, запись на пробный урок и онлайн-оплату пакетов.",
         en: "Built the positioning from the name (“Logos” for the teachers' academic foundation, “Art” for musical freedom at home), embedded a “Guess the note” trainer and chord helper on the page, collected 17 reviews, trial booking and online payment for lesson packs.",
       },
       result: {
-        ru: "Школа полностью загружена учениками — по словам владельцев, новых преподавателей сейчас не ищут, а из местного поиска заявку оставляет каждый десятый посетитель.",
-        en: "The school is at full student capacity — the owners say they are not hiring more teachers, and 1 in 10 visitors from local search leaves a booking enquiry.",
+        ru: "Школа полностью загружена учениками - по словам владельцев, новых преподавателей сейчас не ищут, а из местного поиска заявку оставляет каждый десятый посетитель.",
+        en: "The school is at full student capacity - the owners say they are not hiring more teachers, and 1 in 10 visitors from local search leaves a booking enquiry.",
       },
     },
     ledger: {
@@ -416,7 +416,7 @@ export const caseItems: CaseRecord[] = [
             },
           ],
           note: {
-            ru: "Слева — доля от всех посетителей, справа — переход с предыдущего шага.",
+            ru: "Слева - доля от всех посетителей, справа - переход с предыдущего шага.",
             en: "Left: share of all visitors; right: step-to-step conversion.",
           },
         },
@@ -452,7 +452,7 @@ export const caseItems: CaseRecord[] = [
         en: "A team of astronomers and local historians had a strong programme, but nowhere to send visitors to understand the routes and sign up.",
       },
       done: {
-        ru: "Структурировал программу в 12\u00a0экскурсий и лекций в 5\u00a0циклах, сделал сайт с описаниями, командой лекторов и формой записи, а к нему — печатный буклет «Астроканикулы в Тавриде» и флаеры с QR-кодом прямо на форму.",
+        ru: "Структурировал программу в 12\u00a0экскурсий и лекций в 5\u00a0циклах, сделал сайт с описаниями, командой лекторов и формой записи, а к нему - печатный буклет «Астроканикулы в Тавриде» и флаеры с QR-кодом прямо на форму.",
         en: "Structured the programme into 12 tours and lectures across 5 cycles, built a site with route details, the lecturer team and a booking form, plus the printed “Astro holidays in Taurida” booklet and QR-code flyers leading straight to booking.",
       },
       result: {
@@ -533,16 +533,16 @@ export const caseItems: CaseRecord[] = [
     },
     brief: {
       task: {
-        ru: "Показать проект на всероссийской конференции Российской ассоциации реставраторов как работающую площадку, а не набор слайдов — и сделать так, чтобы после выступления архив находили в поиске без рекламного бюджета.",
-        en: "Present the project at the national conference of the Russian Association of Restorers as a working platform rather than slides — and make the archive discoverable in search afterwards with no ad budget.",
+        ru: "Показать проект на всероссийской конференции Российской ассоциации реставраторов как работающую площадку, а не набор слайдов - и сделать так, чтобы после выступления архив находили в поиске без рекламного бюджета.",
+        en: "Present the project at the national conference of the Russian Association of Restorers as a working platform rather than slides - and make the archive discoverable in search afterwards with no ad budget.",
       },
       done: {
         ru: "Собрал сайт-галерею с залами, архивом, досье мастеров, статьями, школой и 3D-залом музыкальных инструментов (можно повернуть и послушать), открыл для Яндекса и Google все 2\u00a0901\u00a0страницу с перекрёстной перелинковкой, подготовил 15-минутный доклад и афишу концерта в Ханском дворце.",
         en: "Built a gallery site with museum halls, an archive, master dossiers, articles, a school and a 3D hall of musical instruments (rotatable with audio), opened all 2,901 pages to Yandex and Google with cross-linking, prepared a 15-minute conference talk and a concert poster at the Khan's Palace.",
       },
       result: {
-        ru: "Площадка объединила 2\u00a0741\u00a0запись архива и 115\u00a0досье мастеров, прошла конференцию и выросла в поиске в 17\u00a0раз за полгода — с 310 до 5\u00a0200\u00a0переходов в месяц без рекламы.",
-        en: "The platform unified 2,741 archive entries and 115 master dossiers, was presented at the conference, and grew 17× in organic search over six months — from 310 to 5,200 monthly visits with zero ads.",
+        ru: "Площадка объединила 2\u00a0741\u00a0запись архива и 115\u00a0досье мастеров, прошла конференцию и выросла в поиске в 17\u00a0раз за полгода - с 310 до 5\u00a0200\u00a0переходов в месяц без рекламы.",
+        en: "The platform unified 2,741 archive entries and 115 master dossiers, was presented at the conference, and grew 17× in organic search over six months - from 310 to 5,200 monthly visits with zero ads.",
       },
     },
     ledger: {
@@ -963,7 +963,7 @@ export const services = {
   },
   audienceLabel: { ru: "С кем работаю", en: "Who I work with" } as L,
   audience: {
-    ru: "Частные специалисты — психологи, репетиторы, преподаватели; музыкальные и творческие школы; гиды и лекторы; небольшие кафе и студии; авторы собственных продуктов.",
+    ru: "Частные специалисты - психологи, репетиторы, преподаватели; музыкальные и творческие школы; гиды и лекторы; небольшие кафе и студии; авторы собственных продуктов.",
     en: "Independent professionals such as psychologists, tutors and teachers; music and art schools; guides and lecturers; small cafés and studios; people building their own products.",
   } as L,
 };
@@ -1158,20 +1158,52 @@ export const about = {
   title: { ru: "Обо мне", en: "About" } as L,
   bio: [
     {
-      ru: "Начинал с репортажной фотографии: в 2022 году снимал студенческие спортивные фестивали. Потом, работая в ресторане, занялся его соцсетями: мы снимали Reels и разбирали их статистику.",
-      en: "I started in reportage photography, shooting student sports festivals in 2022. Later, while working in a restaurant, I took on its social media: we shot reels and studied their numbers.",
+      ru: "Работаю на стыке веб-разработки, контент-продакшена и прикладной аналитики: проектирую и запускаю цифровые продукты, сайты и поисковые экосистемы целиком - от позиционирования и интерфейса до бэкенда на Cloudflare Workers, авторизации, приёма оплат и сквозных меток.",
+      en: "I work at the intersection of web engineering, content production and applied analytics: designing and shipping digital products, websites and search ecosystems end-to-end - from positioning and UI to Cloudflare Workers backends, authentication, payment flows and attribution.",
     },
     {
-      ru: "Затем начал делать сайты и заметил, что у многих специалистов сильная работа, которую в интернете просто не видно. Сейчас делаю для них сайт, контент и каналы привлечения как одну систему и развиваю собственный продукт — Trouvère.",
-      en: "Then I began building websites and noticed how many professionals do strong work that simply can't be seen online. Now I build their site, content and acquisition channels as one system, and I run my own product, Trouvère.",
+      ru: "Отдельное направление - гиперперсонализированный PR и точечная упаковка частных специалистов: на базе собственной исследовательской инфраструктуры собрано уже 16+ индивидуальных веб-концепций для психологов, юристов, врачей и мастеров индустрии красоты. Когда готовых инструментов не хватает, пишу свои: от парсеров, агентных пайплайнов и генераторов коротких видео в коде до нативных утилит под Windows, Android и интеграций с внешними API.",
+      en: "A dedicated track is hyper-personalised PR and tailored packaging for independent practitioners: backed by my own research pipeline, I have built 16+ bespoke website concepts for psychologists, lawyers, doctors and beauty specialists. When off-the-shelf tools fall short, I build my own - from scrapers, agentic pipelines and code-rendered short video generators to native Windows and Android utilities and external API integrations.",
+    },
+    {
+      ru: "Работаю официально как самозанятый (договор-оферта, оплата через ЮKassa с чеком, соблюдение 152-ФЗ и 38-ФЗ). За проектами стоят 4+ года в визуальном продакшене и коммерческом SMM - от репортажной съёмки и аналитики удержания до архитектуры коммуникаций.",
+      en: "I operate officially as a registered self-employed practitioner in Russia (public offer contract, YooKassa payments with tax receipts, 152-FZ and 38-FZ compliance). Behind the projects are 4+ years in visual production and commercial social media - from reportage shooting and retention analytics to communication architecture.",
     },
   ] as L[],
   facts: [
     {
+      label: { ru: "Специализация", en: "Specialisation" },
+      value: {
+        ru: "Сайты и веб-продукты под ключ, поисковая инфраструктура (SEO/GEO), автоматизация привлечения и 1-to-1 PR",
+        en: "Turnkey websites and web products, search infrastructure (SEO/GEO), acquisition automation and 1-to-1 PR",
+      },
+    },
+    {
+      label: { ru: "Инженерия", en: "Engineering" },
+      value: {
+        ru: "TypeScript, Next.js, React, Cloudflare Workers + D1, Python, Go; интеграции (ЮKassa, Telegram-боты, OAuth, Resend), доступ в РФ без VPN",
+        en: "TypeScript, Next.js, React, Cloudflare Workers + D1, Python, Go; integrations (YooKassa, Telegram bots, OAuth, Resend), VPN-free access in Russia",
+      },
+    },
+    {
+      label: { ru: "Право и расчёты", en: "Legal & billing" },
+      value: {
+        ru: "Самозанятый (НПД), официальная оплата картой и по СБП через ЮKassa, чеки из «Мой налог»",
+        en: "Self-employed (NPD), official card and SBP payments via YooKassa, tax receipts via Moy Nalog",
+      },
+    },
+    {
       label: { ru: "Образование", en: "Education" },
       value: {
-        ru: "МГИК, магистратура «Реклама и связи с общественностью», программа «Креатив в коммуникациях», 2026–2028",
-        en: "MGIK (Moscow State Institute of Culture), Master's in Advertising and PR, Creative Communications programme, 2026–2028",
+        ru: "МГИК, магистратура «Реклама и связи с общественностью» («Креатив в коммуникациях», 2026-2028); высшее образование (бакалавриат, 2019-2023)",
+        en: "MGIK, Master's in Advertising and PR (Creative Communications programme, 2026-2028); Bachelor's degree (2019-2023)",
+      },
+    },
+    {
+      label: { ru: "Отличия и языки", en: "Awards & languages" },
+      value: {
+        ru: "Призёр IX фестиваля социальной рекламы «Выбери жизнь» (Москва, 2024, 3-е место); английский C1, французский B1",
+        en: "3rd place at the 9th Choose Life Social Advertising Festival (Moscow, 2024); English C1, French B1",
       },
     },
     {
@@ -1244,13 +1276,13 @@ export const form = {
   replyNote: { ru: "Отвечу в течение дня", en: "I reply within a day" } as L,
   sentTitle: { ru: "Заявка отправлена", en: "Enquiry sent" } as L,
   sentText: {
-    ru: "Спасибо! Отвечу в течение дня по контакту, который вы оставили. Если срочно — напишите в Telegram.",
+    ru: "Спасибо! Отвечу в течение дня по контакту, который вы оставили. Если срочно - напишите в Telegram.",
     en: "Thank you! I'll reply within a day using the contact you left. If it's urgent, message me on Telegram.",
   } as L,
   sendAnother: { ru: "Отправить ещё одну", en: "Send another" } as L,
   failTitle: { ru: "Не получилось отправить", en: "Couldn't send it" } as L,
   failText: {
-    ru: "Форма сейчас не отвечает. Ваша заявка ниже — отправьте её одной кнопкой, ничего не придётся набирать заново.",
+    ru: "Форма сейчас не отвечает. Ваша заявка ниже - отправьте её одной кнопкой, ничего не придётся набирать заново.",
     en: "The form isn't responding right now. Your enquiry is below: send it with one button, without retyping anything.",
   } as L,
   rateLimited: {
@@ -1304,7 +1336,7 @@ export const preview = {
     /* the closing note of a work without a story of its own */
     endTitle: { ru: "Что скажете?", en: "What do you think?" } as L,
     endText: {
-      ru: "Напишите, что поменять, — внесу правки и пришлю по этой же ссылке.",
+      ru: "Напишите, что поменять, - внесу правки и пришлю по этой же ссылке.",
       en: "Tell me what to change: I'll make the edits and send them at this same link.",
     } as L,
   },
@@ -1316,7 +1348,7 @@ export const preview = {
   feedback: {
     title: { ru: "Что скажете?", en: "What do you think?" } as L,
     lead: {
-      ru: "Напишите, что нравится и что поменять: тексты, цвета, порядок блоков, что угодно. Можно писать прямо по ходу просмотра — окно не мешает листать сайт.",
+      ru: "Напишите, что нравится и что поменять: тексты, цвета, порядок блоков, что угодно. Можно писать прямо по ходу просмотра - окно не мешает листать сайт.",
       en: "Tell me what you like and what to change: copy, colours, the order of sections, anything. Write as you browse: this window doesn't block the site.",
     } as L,
     message: { ru: "Ваш отзыв", en: "Your feedback" } as L,
@@ -1338,7 +1370,7 @@ export const preview = {
     another: { ru: "Написать ещё", en: "Write more" } as L,
     failTitle: { ru: "Не получилось отправить", en: "Couldn't send it" } as L,
     failText: {
-      ru: "Форма сейчас не отвечает. Отправьте отзыв одной кнопкой — текст уже подставлен.",
+      ru: "Форма сейчас не отвечает. Отправьте отзыв одной кнопкой - текст уже подставлен.",
       en: "The form isn't responding right now. Send it with one button: the text is already filled in.",
     } as L,
     mailSubject: { ru: "Отзыв на превью сайта", en: "Feedback on the site preview" } as L,
@@ -1362,7 +1394,7 @@ export const preview = {
       { text: { ru: "Вы смотрите превью и пишете, что поменять", en: "You look through the preview and tell me what to change" } },
       {
         text: {
-          ru: "Выбираете вариант, и я подтверждаю, что именно сделаю и за какой срок — не дольше недели. Предоплата — только треть стоимости",
+          ru: "Выбираете вариант, и я подтверждаю, что именно сделаю и за какой срок - не дольше недели. Предоплата - только треть стоимости",
           en: "You choose an option, and I confirm exactly what I'll do and how long it takes: a week at most. The prepayment is only a third of the price",
         },
         // the standard plans' thirds are listed under it (Prepayments in components/Plans.tsx)

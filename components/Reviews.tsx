@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Picture from "@/components/Picture";
 import { Lang, reviews } from "@/data/content";
 
 export default function Reviews({ lang }: { lang: Lang }) {
@@ -14,8 +14,9 @@ export default function Reviews({ lang }: { lang: Lang }) {
       <div className="reviews-grid">
         {reviews.items.map((item) => (
           <figure key={item.src}>
-            <Image
+            <Picture
               src={item.src}
+              sizes="(max-width: 780px) 46vw, 210px"
               alt={
                 ru
                   ? `Отзыв в Telegram, ${item.name.ru}: «${item.text}»`
@@ -23,7 +24,6 @@ export default function Reviews({ lang }: { lang: Lang }) {
               }
               width={item.width}
               height={item.height}
-              loading="lazy"
             />
             <figcaption>
               {item.name[lang]} · {item.role[lang].toLowerCase()}

@@ -105,6 +105,7 @@ const oldId = work && work.id !== id ? work.id : undefined;
 // ─── the build ───
 const require = createRequire(path.join(appDir, "package.json"));
 const outDir = path.join(root, "public", "previews", id);
+let lostFonts = [];
 if (keepBuild) {
   // the site as it was last built, moved to the new name if the name changed
   const built = path.join(root, "public", "previews", work?.id ?? id);
@@ -226,16 +227,17 @@ const unresolved = [];
     else if (f.endsWith(".css")) {
       for (const m of readFileSync(p, "utf8").matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) {
         const spec = m[1].trim();
-        // not a file: data, another server, the page's own root, or an SVG reference like url(#n) / url(%23n)
-        if (/^(data:|https?:|\/\/|#|%23|\/)/i.test(spec)) continue;
-        if (!existsSync(path.resolve(path.dirname(p), decodeURIComponent(spec.split(/[?#]/)[0])))) unresolved.push(`${path.relative(outDir, p).replace(/\\/g, "/")}: ${spec}`);
+        // not a file: data, another server, or an SVG reference like url(#n) / url(%23n)
+        if (/^(data:|https?:|\/\/|#|%23)/i.test(spec)) continue;
+        // Vite rewrites every public/ file it finds to a relative path; a leading "/" left in built CSS means 404.
+        if (spec.startsWith("/") || !existsSync(path.resolve(path.dirname(p), decodeURIComponent(spec.split(/[?#]/)[0])))) unresolved.push(`${path.relative(outDir, p).replace(/\\/g, "/")}: ${spec}`);
       }
     }
   }
 })(outDir);
 // A missing font only costs the typeface (the browser falls back to the next font in the stack): a warning.
 // Anything else (a background picture) is a hole in the page: no publish.
-const lostFonts = [...new Set(unresolved.filter((u) => /\.(woff2?|ttf|otf)$/i.test(u.split(/[?#]/)[0])))];
+lostFonts = [...new Set(unresolved.filter((u) => /\.(woff2?|ttf|otf)$/i.test(u.split(/[?#]/)[0])))];
 const lostFiles = [...new Set(unresolved.filter((u) => !lostFonts.includes(u)))];
 if (lostFonts.length) console.warn(`\n!!  Fonts missing from the build, the site shows its fallback font there (the audit above says why):\n   ${lostFonts.join("\n   ")}`);
 if (lostFiles.length && !placeholders) {
@@ -329,6 +331,7 @@ console.log(`    preview: /works/${id}/   (all previews: /works/)`);
 console.log(`    ${told}`);
 console.log(carded ? `    link card: public/cards/${id}.jpg` : "    no link card");
 if (oldId) console.log(`    renamed from /works/${oldId}/: that link no longer opens`);
+if (lostFonts.length) console.warn(`\n!!  Fonts missing from the build (fallback font shown): ${lostFonts.join(", ")}`);
 if (placeholders) console.log("\n!!  Built with stand-in pictures for missing images. Don't publish this: add the images and run it again.");
 
 /*

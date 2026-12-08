@@ -266,3 +266,31 @@ test("feedback is refused without a message, consent or a valid work id", async 
 	assert.equal((await post({ ...feedback, work: undefined })).status, 400);
 	assert.equal(sent.length, 0);
 });
+
+/* The English pages are real addresses now; an old ?lang=en link is sent there, and nothing else moves. */
+test("?lang=en is sent to the English page, ?lang=ru back to the Russian one", async () => {
+	const get = (path) =>
+		worker.fetch(new Request(`https://w.example${path}`, { method: "GET" }), { ...baseEnv, ASSETS: { fetch: async () => new Response("page") } });
+
+	const toEn = await get("/?lang=en");
+	assert.equal(toEn.status, 301);
+	assert.equal(new URL(toEn.headers.get("location")).pathname, "/en/");
+
+	const toRu = await get("/en/services/?lang=ru");
+	assert.equal(toRu.status, 301);
+	assert.equal(new URL(toRu.headers.get("location")).pathname, "/services/");
+
+	// a private preview keeps its parameter: there is no English version of it
+	const stays = await get("/works/sample/?lang=en");
+	assert.equal(stays.status, 200);
+});
+
+test("every answer carries the security headers", async () => {
+	const res = await worker.fetch(new Request("https://w.example/robots.txt", { method: "GET" }), {
+		...baseEnv,
+		ASSETS: { fetch: async () => new Response("User-agent: *") },
+	});
+	assert.equal(res.headers.get("X-Content-Type-Options"), "nosniff");
+	assert.equal(res.headers.get("Referrer-Policy"), "strict-origin-when-cross-origin");
+	assert.match(res.headers.get("Strict-Transport-Security"), /max-age=31536000/);
+});

@@ -201,14 +201,3 @@ export default function Contact({ lang }: { lang: Lang }) {
     </section>
   );
 }
-
-export function Footer({ lang }: { lang: Lang }) {
-  return (
-    <footer className="site-footer">
-      <span>
-        {profile.name[lang]} · {profile.location[lang]}
-      </span>
-      <span>{contact.disclaimer[lang]}</span>
-    </footer>
-  );
-}

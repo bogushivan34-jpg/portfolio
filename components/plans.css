@@ -91,7 +91,7 @@
 }
 
 .est-features li::before {
-  content: "—";
+  content: "-";
   color: var(--ink-3);
 }
 

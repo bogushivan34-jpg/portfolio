@@ -117,7 +117,7 @@ function Feedback({ work, lang }: { work: Work; lang: Lang }) {
     setValues((v) => ({ ...v, [key]: e.target.value }));
 
   const plainText = [
-    `${work.title[lang]} — ivanbogush.ru/works/${work.id}`,
+    `${work.title[lang]} - ivanbogush.ru/works/${work.id}`,
     "",
     values.message,
     ...(values.name ? ["", `${f.name[lang]}: ${values.name}`] : []),
@@ -282,7 +282,7 @@ function PricingInfo({ work, lang }: { work: Work; lang: Lang }) {
   const telegramText = `${p.telegramText[lang]}${work.title[lang]} (ivanbogush.ru/works/${work.id})`;
   const telegram = (text: string) => `${profile.telegramUrl}?text=${encodeURIComponent(text)}`;
   const choose = (tier: Tier) =>
-    telegram(`${telegramText}. ${p.chooseText[lang]} ${quoted(tier.name[lang], lang)} — ${formatPrice(tier.price, lang)}.`);
+    telegram(`${telegramText}. ${p.chooseText[lang]} ${quoted(tier.name[lang], lang)} - ${formatPrice(tier.price, lang)}.`);
 
   return (
     <div>
