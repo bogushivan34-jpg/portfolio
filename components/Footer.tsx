@@ -20,7 +20,7 @@ export default function Footer({ lang }: { lang: Lang }) {
   return (
     <footer className="site-footer">
       <p className="footer-big">
-        {hero.brandLine[lang]} —{" "}
+        {hero.brandLine[lang]} -{" "}
         <a href={profile.telegramUrl} target="_blank" rel="noopener noreferrer">
           {ru ? "напишите мне" : "say hello"}
         </a>

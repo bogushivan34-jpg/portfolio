@@ -10,7 +10,7 @@ export const siteCard = {
   url: "/images/site_card.jpg",
   width: 1200,
   height: 630,
-  alt: "Иван Богуш · сайты, контент и привлечение клиентов",
+  alt: "Иван Богуш — сайты, контент и привлечение клиентов",
 };
 
 /** A preview's: its site's first screen, shot by scripts/add-work.mjs into public/cards/<id>.jpg. */

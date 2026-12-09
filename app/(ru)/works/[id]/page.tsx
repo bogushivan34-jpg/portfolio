@@ -23,7 +23,7 @@ export function generateMetadata({ params }: { params: { id: string } }): Metada
   return pageMetadata({
     path: `/works/${params.id}/`,
     lang: "ru",
-    title: `${title} · превью · Иван Богуш`,
+    title: `${title} — превью — Иван Богуш`,
     description,
     // client previews are private, and the sample with its prices is reached only from the legal documents:
     // never indexed, never followed. Bots that only fetch the card are let in (public/robots.txt).

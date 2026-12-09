@@ -7,7 +7,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   path: "/works/",
   lang: "ru",
-  title: "Превью · список",
+  title: "Превью — список",
   description: "Список концепций сайтов для клиентов Ивана Богуша. Открывается по токену.",
   // the list is private: never indexed, never followed
   noindex: true,

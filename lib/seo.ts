@@ -38,7 +38,7 @@ export interface PageMeta {
   /** the path as it appears in the address bar, with the language prefix: "/en/services/" */
   path: string;
   lang: Lang;
-  /** the page's own title, without the site name; the layout adds "· Иван Богуш" */
+  /** the page's own title, without the site name; the layout adds "— Иван Богуш" */
   title: string;
   description: string;
   /** a page that must not be indexed or followed: the previews and the private list */
@@ -73,7 +73,7 @@ export function pageMetadata({
     url: "/images/site_card.jpg",
     width: 1200,
     height: 630,
-    alt: lang === "ru" ? "Иван Богуш · сайты, контент и привлечение клиентов" : "Ivan Bogush · websites, content and acquisition",
+    alt: lang === "ru" ? "Иван Богуш — сайты, контент и привлечение клиентов" : "Ivan Bogush — websites, content and acquisition",
   };
 
   const languages: Record<string, string> = {};

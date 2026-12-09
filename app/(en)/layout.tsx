@@ -11,7 +11,7 @@ import "../globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://ivanbogush.ru"),
   title: {
-    template: "%s · Ivan Bogush",
+    template: "%s — Ivan Bogush",
     default: "Ivan Bogush - websites, content and customer acquisition",
   },
   description:
