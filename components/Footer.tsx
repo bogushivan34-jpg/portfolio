@@ -1,10 +1,9 @@
-import { Lang, contact, legalLinks, profile } from "@/data/content";
+import { Lang, contact, hero, legalLinks, profile } from "@/data/content";
 import { languageSwitch } from "@/lib/seo";
 
 /*
- * The bottom of every page: how to reach Ivan, the site's sections, and the documents a customer needs before
- * paying. The links are for visitors who scrolled past the header as much as for crawlers: before, the services
- * page and the legal documents were reachable only from the contact block, so they had one internal link each.
+ * The bottom of every page: a short human sign-off, then how to reach Ivan, the site's sections,
+ * and the documents a customer needs before paying.
  */
 export default function Footer({ lang }: { lang: Lang }) {
   const ru = lang === "ru";
@@ -20,21 +19,12 @@ export default function Footer({ lang }: { lang: Lang }) {
 
   return (
     <footer className="site-footer">
-      <div className="footer-line">
-        <span>
-          {profile.name[lang]} · {profile.location[lang]}
-        </span>
-        <nav className="footer-nav" aria-label={ru ? "Разделы сайта" : "Site sections"}>
-          {sections.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <a href={other.href} hrefLang={ru ? "en" : "ru"} lang={ru ? "en" : "ru"} className="lang-switch">
-          {other.label}
+      <p className="footer-big">
+        {hero.brandLine[lang]} —{" "}
+        <a href={profile.telegramUrl} target="_blank" rel="noopener noreferrer">
+          {ru ? "напишите мне" : "say hello"}
         </a>
-      </div>
+      </p>
 
       <div className="footer-line">
         <a href={`mailto:${profile.email}`}>{profile.email}</a>
@@ -42,6 +32,19 @@ export default function Footer({ lang }: { lang: Lang }) {
         <a href={profile.telegramUrl} target="_blank" rel="noopener noreferrer">
           {profile.telegram} ↗
         </a>
+        <a href={other.href} hrefLang={ru ? "en" : "ru"} lang={ru ? "en" : "ru"} className="lang-switch">
+          {other.label}
+        </a>
+      </div>
+
+      <div className="footer-line">
+        <nav className="footer-nav" aria-label={ru ? "Разделы сайта" : "Site sections"}>
+          {sections.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
         <span className="footer-docs">
           {legalLinks.map((item) => (
             <a key={item.href} href={item.href}>
@@ -53,7 +56,8 @@ export default function Footer({ lang }: { lang: Lang }) {
       </div>
 
       <p className="footer-note">
-        {profile.legalName[lang]}, {profile.taxStatus[lang]} · {ru ? "ИНН" : "INN"} {profile.inn}
+        {profile.legalName[lang]}, {profile.taxStatus[lang]} · {ru ? "ИНН" : "INN"} {profile.inn} ·{" "}
+        {profile.location[lang]}
       </p>
       <p className="footer-note">{contact.disclaimer[lang]}</p>
     </footer>

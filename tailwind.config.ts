@@ -5,16 +5,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: "#111111",
-        body: "#525252",
-        muted: "#737373",
-        line: "rgba(17, 17, 17, 0.14)",
+        ink: "#151310",
+        body: "#5C574F",
+        muted: "#8A857B",
+        line: "rgba(21, 19, 16, 0.16)",
         paper: "#ffffff",
-        accent: "#111111",
-        accentSoft: "#f3f3f3",
+        accent: "#E63B1F",
+        accentSoft: "#F4F2EE",
       },
       fontFamily: {
-        sans: ['"Helvetica Neue"', "Helvetica", "Arial", "-apple-system", "sans-serif"],
+        sans: [
+          '"Inter Tight Variable"',
+          '"Inter Tight"',
+          '"Helvetica Neue"',
+          "Helvetica",
+          "Arial",
+          "-apple-system",
+          "sans-serif",
+        ],
+        serif: ['"Spectral"', "Georgia", "serif"],
       },
     },
   },

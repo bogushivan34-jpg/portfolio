@@ -16,7 +16,7 @@ export default function Reviews({ lang }: { lang: Lang }) {
           <figure key={item.src}>
             <Picture
               src={item.src}
-              sizes="(max-width: 780px) 46vw, 210px"
+              sizes="(max-width: 900px) 46vw, 240px"
               alt={
                 ru
                   ? `Отзыв в Telegram, ${item.name.ru}: «${item.text}»`

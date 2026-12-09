@@ -2,6 +2,12 @@ import type { Metadata, Viewport } from "next";
 import "../globals.css";
 
 /*
+ * The studio type is self-hosted (Fontsource, imported in app/globals.css): Inter Tight carries the
+ * headlines, the body and every number; Spectral (italic) is only a quiet editorial accent. Both have
+ * Cyrillic, so the Russian pages set in the same voices as the English ones.
+ */
+
+/*
  * The Russian pages: the site's own language, and the address every other language points back to.
  * The English pages have their own root layout in app/(en)/layout.tsx, so <html lang> is right in the HTML a
  * crawler reads, and each language gets its own title suffix.

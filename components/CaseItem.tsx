@@ -10,16 +10,16 @@ export default function CaseItem({ item, lang }: { item: CaseRecord; lang: Lang 
   const totalRows = table ? table.rows.filter((row) => row.isTotal) : [];
   /* how wide each picture is drawn, so the browser picks a file of that width and no bigger */
   const sizes = {
-    "cols-1": "(max-width: 780px) 92vw, 820px",
-    "cols-2": "(max-width: 780px) 46vw, 520px",
-    "cols-3": "(max-width: 780px) 46vw, 340px",
-    "cols-4": "(max-width: 780px) 46vw, 255px",
-    "asym-3": "(max-width: 780px) 92vw, 1040px",
+    "cols-1": "(max-width: 900px) 92vw, 880px",
+    "cols-2": "(max-width: 900px) 92vw, 620px",
+    "cols-3": "(max-width: 900px) 46vw, 400px",
+    "cols-4": "(max-width: 900px) 46vw, 300px",
+    "asym-3": "(max-width: 900px) 92vw, 660px",
   }[item.artifactsLayout];
 
   return (
     <article className="case" id={item.id}>
-      {/* 1. Header row */}
+      {/* 1. The title, big, with its quiet meta to the right */}
       <header className="case-head">
         <h2>{item.title[lang]}</h2>
         <div className="case-meta">
@@ -33,43 +33,43 @@ export default function CaseItem({ item, lang }: { item: CaseRecord; lang: Lang 
         </div>
       </header>
 
-      {/* 2. Client brief: strictly Задача / Сделано / Итог */}
+      {/* 2. The brief as an article: задача, сделано, итог */}
       <dl className="brief">
-        <dt>{briefLabels.task[lang]}</dt>
-        <dd>{item.brief.task[lang]}</dd>
-
-        <dt>{briefLabels.done[lang]}</dt>
-        <dd>{item.brief.done[lang]}</dd>
-
-        <dt>{briefLabels.result[lang]}</dt>
-        <dd>{item.brief.result[lang]}</dd>
+        <div>
+          <dt>{briefLabels.task[lang]}</dt>
+          <dd>{item.brief.task[lang]}</dd>
+        </div>
+        <div>
+          <dt>{briefLabels.done[lang]}</dt>
+          <dd>{item.brief.done[lang]}</dd>
+        </div>
+        <div>
+          <dt>{briefLabels.result[lang]}</dt>
+          <dd>{item.brief.result[lang]}</dd>
+        </div>
       </dl>
 
-      {/* 3. Arthaus dense metrics block */}
-      <aside className="ledger" aria-label={item.ledger.ariaLabel[lang]}>
-        <div className="ledger-head">
-          <span>{item.ledger.headLeft[lang]}</span>
-          <span>{item.ledger.headRight[lang]}</span>
-        </div>
-
-        <ul className="ledger-lines">
-          {item.ledger.lines.map((line, lineIdx) => (
-            <li key={lineIdx}>
-              {line[lang].map((part, partIdx) =>
-                part.strong ? (
-                  <strong key={partIdx}>{part.text}</strong>
-                ) : (
-                  <span key={partIdx}>{part.text}</span>
-                ),
-              )}
-            </li>
-          ))}
-        </ul>
+      {/* 3. The numbers, told as plain paragraphs - no ledger, no mini-table */}
+      <div className="case-prose">
+        <p className="accent-note" aria-hidden="true">
+          {item.ledger.headLeft[lang]} · {item.ledger.headRight[lang]}
+        </p>
+        {item.ledger.lines.map((line, lineIdx) => (
+          <p key={lineIdx}>
+            {line[lang].map((part, partIdx) =>
+              part.strong ? (
+                <strong key={partIdx}>{part.text}</strong>
+              ) : (
+                <span key={partIdx}>{part.text}</span>
+              ),
+            )}
+          </p>
+        ))}
 
         {details && (
           <details>
             <summary>{details.summary[lang]}</summary>
-            <div className="ledger-body">
+            <div className="case-detail-body">
               {table && (
                 <div className="table-scroll">
                   <table className="raw-table">
@@ -124,7 +124,7 @@ export default function CaseItem({ item, lang }: { item: CaseRecord; lang: Lang 
                     {funnel.steps.map((step, stepIdx) => (
                       <li key={stepIdx}>
                         <span>{step.label[lang]}</span>
-                        <span>{step.share}</span>
+                        <span className="funnel-share">{step.share}</span>
                         <span className="step">{step.transition}</span>
                       </li>
                     ))}
@@ -146,9 +146,9 @@ export default function CaseItem({ item, lang }: { item: CaseRecord; lang: Lang 
             </div>
           </details>
         )}
-      </aside>
+      </div>
 
-      {/* 4. Artifacts grid */}
+      {/* 4. The work itself: pictures staggered, slightly tilted */}
       <div className={`artifacts ${item.artifactsLayout}`}>
         {item.artifacts.map((shot) => (
           <figure key={shot.src}>

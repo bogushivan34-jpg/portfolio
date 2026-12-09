@@ -117,7 +117,7 @@ export default function WorksIndex({ locked }: { locked: Locked | null }) {
     <div className="page-shell">
       <header className="topbar">
         <a href="/" className="topbar-brand">
-          Иван Богуш
+          Иван Богуш · сайты, контент, привлечение
         </a>
         <nav aria-label="Навигация">
           <a href="/">На главную</a>
@@ -175,8 +175,8 @@ export default function WorksIndex({ locked }: { locked: Locked | null }) {
 
         {state === "open" && (
           <div style={{ marginTop: "24px" }}>
-            <div className="case-head" style={{ marginBottom: "16px" }}>
-              <span className="section-meta">{entries.length} превью</span>
+            <div className="case-head" style={{ marginBottom: "20px" }}>
+              <span className="accent-note">{entries.length} превью</span>
               <button type="button" onClick={forget} className="bare-option">
                 Забыть токен в этом браузере
               </button>
@@ -192,7 +192,7 @@ export default function WorksIndex({ locked }: { locked: Locked | null }) {
                       <a href={`/works/${e.id}/`} target="_blank" rel="noopener" style={{ fontWeight: 500 }}>
                         {e.title}
                       </a>
-                      <p style={{ marginTop: "4px", fontSize: "13px", color: "var(--ink-2)" }}>
+                      <p style={{ marginTop: "5px", fontSize: "15.5px", color: "var(--ink-2)" }}>
                         {e.client} · /works/{e.id}
                         {" · "}
                         {e.updated !== e.published

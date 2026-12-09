@@ -51,7 +51,7 @@ export function buildNotes(work: Work, lang: Lang): Note[] {
 }
 
 const iconButton =
-  "grid h-6 w-6 shrink-0 place-items-center rounded-none text-[13px] leading-none text-[#525252] transition-colors hover:bg-[#111111] hover:text-white disabled:cursor-default disabled:opacity-25";
+  "grid h-7 w-7 shrink-0 place-items-center rounded-full text-[14px] leading-none text-[#5C574F] transition-colors hover:bg-[#151310] hover:text-white disabled:cursor-default disabled:opacity-25";
 
 /*
  * Curator's margin slip in the corner of the site above the dock bar: sharp 0px edges,
@@ -89,11 +89,11 @@ export default function PreviewNote({
   return (
     <section
       aria-label={`${n.note[lang]} ${ariaCounter}`}
-      className="note-in pointer-events-auto w-full max-w-[calc(100vw-24px)] rounded-none bg-white shadow-[0_10px_30px_rgba(17,17,17,0.12),0_1px_3px_rgba(17,17,17,0.06)] sm:w-[336px]"
+      className="note-in pointer-events-auto w-full max-w-[calc(100vw-24px)] rounded-2xl bg-white shadow-[0_12px_36px_rgba(21,19,16,0.14),0_2px_8px_rgba(21,19,16,0.06)] sm:w-[352px]"
     >
       <div
-        className={`flex items-center justify-between gap-2 pl-3 pr-2 text-[12px] leading-[1.2] text-[#737373] tabular-nums ${
-          collapsed ? "py-[7px]" : "border-b border-[rgba(17,17,17,0.14)] py-1.5"
+        className={`flex items-center justify-between gap-2 pl-4 pr-2.5 text-[14px] leading-[1.3] text-[#5C574F] ${
+          collapsed ? "py-2" : "border-b border-[rgba(21,19,16,0.14)] py-1.5"
         }`}
       >
         {collapsed ? (
@@ -102,7 +102,7 @@ export default function PreviewNote({
             onClick={onToggle}
             aria-expanded={false}
             title={n.unfold[lang]}
-            className="min-w-0 flex-1 truncate text-left text-[13px] text-[#111111]"
+            className="min-w-0 flex-1 truncate text-left text-[14px] text-[#151310]"
           >
             {note.teaser ?? note.title}
           </button>
@@ -154,37 +154,37 @@ export default function PreviewNote({
       </div>
 
       {!collapsed && (
-        <div className="max-h-[min(340px,50vh)] overflow-y-auto overscroll-contain px-3 pb-3.5 pt-3">
-          <p className="mb-1.5 text-[14px] font-medium leading-[1.28] text-[#111111]">{note.title}</p>
+        <div className="max-h-[min(340px,50vh)] overflow-y-auto overscroll-contain px-4 pb-4 pt-3.5">
+          <p className="mb-2 text-[15.5px] font-semibold leading-[1.3] text-[#151310]">{note.title}</p>
 
           {note.text.map((p, i) => (
-            <p key={i} className={`${i > 0 ? "mt-2" : ""} text-[13.5px] leading-[1.48] text-[#525252]`}>
+            <p key={i} className={`${i > 0 ? "mt-2.5" : ""} text-[14.5px] leading-[1.55] text-[#5C574F]`}>
               {p}
             </p>
           ))}
 
           {note.seen && (
-            <p className="mt-2.5 border-l border-[rgba(17,17,17,0.42)] pl-2.5 text-[12.5px] leading-[1.42] text-[#525252]">
-              <span className="mb-0.5 block text-[11px] text-[#737373]">{n.seen[lang]}</span>
+            <p className="mt-3 border-l-2 border-[rgba(21,19,16,0.42)] pl-3 text-[14px] leading-[1.5] text-[#5C574F]">
+              <span className="mb-1 block text-[13.5px] font-medium text-[#8A857B]">{n.seen[lang]}</span>
               {note.seen}
             </p>
           )}
 
-          {note.draft && <p className="mt-2.5 text-[12.5px] leading-[1.42] text-[#737373]">{t.placeholders[lang]}</p>}
+          {note.draft && <p className="mt-3 text-[14px] leading-[1.5] text-[#8A857B]">{t.placeholders[lang]}</p>}
 
           {note.end && (
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-[rgba(17,17,17,0.14)] pt-2.5">
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2.5 border-t border-[rgba(21,19,16,0.14)] pt-2.5">
               <button
                 type="button"
                 onClick={onFeedback}
-                className="rounded-none bg-[#111111] px-3 py-[7px] text-[13px] leading-[1.2] text-white transition-opacity hover:opacity-85"
+                className="rounded-full bg-[#151310] px-4 py-2 text-[14px] font-medium leading-[1.2] text-white transition-colors hover:bg-[#E63B1F]"
               >
                 {n.toFeedback[lang]}
               </button>
               <button
                 type="button"
                 onClick={onPricing}
-                className="text-[13px] text-[#111111] underline decoration-[rgba(17,17,17,0.42)] decoration-1 underline-offset-[3px] transition-colors hover:decoration-[#111111]"
+                className="text-[14px] font-medium text-[#151310] underline decoration-[rgba(21,19,16,0.42)] decoration-1 underline-offset-[3px] transition-colors hover:decoration-[#E63B1F]"
               >
                 {n.toPricing[lang]} →
               </button>
@@ -192,8 +192,8 @@ export default function PreviewNote({
           )}
 
           {note.sources && note.sources.length > 0 && (
-            <details className="mt-3 border-t border-[rgba(17,17,17,0.14)] pt-2.5 text-[12px] leading-[1.45] text-[#737373]">
-              <summary className="cursor-pointer hover:text-[#111111]">{n.sources[lang]}</summary>
+            <details className="mt-3 border-t border-[rgba(21,19,16,0.14)] pt-3 text-[13.5px] leading-[1.5] text-[#8A857B]">
+              <summary className="cursor-pointer hover:text-[#151310]">{n.sources[lang]}</summary>
               <ul className="mt-1.5 space-y-1">
                 {note.sources.map((src, i) => (
                   <li key={i}>{src}</li>

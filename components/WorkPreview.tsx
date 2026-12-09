@@ -229,10 +229,8 @@ export default function WorkPreview({ work }: { work: Work }) {
   };
 
   const dockButtonClass = (active: boolean) =>
-    `flex-1 min-[681px]:flex-none inline-flex items-center justify-center rounded-none border-r border-[rgba(17,17,17,0.14)] px-[11px] last:border-r-0 transition-colors ${
-      active
-        ? "bg-[#111111] text-white"
-        : "bg-white text-[#525252] hover:bg-[#f5f5f5] hover:text-[#111111]"
+    `flex-1 min-[681px]:flex-none inline-flex items-center justify-center rounded-full px-[14px] py-[7px] transition-colors ${
+      active ? "bg-[#151310] text-white" : "text-[#5C574F] hover:bg-[#F4F2EE] hover:text-[#151310]"
     }`;
 
   return (
@@ -268,16 +266,16 @@ export default function WorkPreview({ work }: { work: Work }) {
         <div
           role="toolbar"
           aria-label={t.menu.open[lang]}
-          className="pointer-events-auto inline-flex items-stretch justify-between rounded-none bg-white text-[12.5px] leading-none shadow-[0_10px_30px_rgba(17,17,17,0.12),0_1px_3px_rgba(17,17,17,0.06)] min-[681px]:justify-start"
+          className="pointer-events-auto inline-flex items-center justify-between gap-1 rounded-full bg-white p-1.5 text-[14.5px] leading-none shadow-[0_12px_36px_rgba(21,19,16,0.14),0_2px_8px_rgba(21,19,16,0.06)] min-[681px]:justify-start"
         >
-          <div className="inline-flex shrink-0 items-center gap-2 border-r border-[rgba(17,17,17,0.14)] p-1 text-[#111111] min-[681px]:pr-2.5">
+          <div className="inline-flex shrink-0 items-center gap-2.5 px-2 text-[#151310] min-[681px]:pr-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/ivan_bogush_avatar.jpg"
               alt=""
               width={26}
               height={26}
-              className="block h-[26px] w-[26px] shrink-0 rounded-none bg-[#111111] object-cover grayscale contrast-[1.06]"
+              className="block h-[28px] w-[28px] shrink-0 rounded-full bg-[#151310] object-cover grayscale contrast-[1.06]"
             />
             <span className="hidden min-[681px]:inline">{profile.name[lang]}</span>
           </div>

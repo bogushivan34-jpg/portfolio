@@ -15,10 +15,10 @@ const tabLabels: Record<PopupView, Record<Lang, string>> = {
 };
 
 const fieldClass =
-  "mt-1.5 w-full rounded-none border border-[rgba(17,17,17,0.42)] bg-white px-2.5 py-2 text-[14px] text-[#111111] placeholder:text-[#737373] focus:border-[#111111] focus:outline-none";
+  "mt-2 w-full rounded-[10px] border border-[rgba(21,19,16,0.42)] bg-white px-3 py-2.5 text-[15px] text-[#151310] placeholder:text-[#8A857B] focus:border-[#151310] focus:outline-none";
 
 const linkClass =
-  "text-[#111111] underline decoration-[rgba(17,17,17,0.42)] decoration-1 underline-offset-[3px] transition-colors hover:decoration-[#111111]";
+  "text-[#151310] underline decoration-[rgba(21,19,16,0.42)] decoration-1 underline-offset-[3px] transition-colors hover:decoration-[#151310]";
 
 /*
  * Full-height right-edge architectural drawer for Pricing ("Смета") and Feedback.
@@ -53,20 +53,20 @@ export default function PreviewPopup({
       role="dialog"
       aria-modal="false"
       aria-label={title}
-      className="pv-sheet-in fixed bottom-0 right-0 top-12 z-40 flex w-screen flex-col rounded-none bg-white shadow-[0_-8px_32px_rgba(17,17,17,0.12)] outline-none min-[681px]:top-0 min-[681px]:w-[min(460px,100vw)] min-[681px]:shadow-[-12px_0_36px_rgba(17,17,17,0.10),-2px_0_8px_rgba(17,17,17,0.04)]"
+      className="pv-sheet-in fixed bottom-0 right-0 top-12 z-40 flex w-screen flex-col bg-white shadow-[0_-8px_32px_rgba(21,19,16,0.12)] outline-none min-[681px]:top-0 min-[681px]:w-[min(460px,100vw)] min-[681px]:shadow-[-12px_0_36px_rgba(21,19,16,0.10),-2px_0_8px_rgba(21,19,16,0.04)]"
     >
-      <div className="flex shrink-0 items-baseline justify-between gap-4 px-5 pb-3.5 pt-4">
-        <div className="flex gap-3.5 text-[13px]" role="tablist">
+      <div className="flex shrink-0 items-baseline justify-between gap-4 px-5 pb-4 pt-5">
+        <div className="flex gap-5 text-[15px]" role="tablist">
           <button
             type="button"
             role="tab"
             id="pvTabPricing"
             aria-selected={view === "pricing"}
             onClick={() => onSelect("pricing")}
-            className={`border-b pb-0.5 transition-colors ${
+            className={`border-b-2 pb-1 font-medium transition-colors ${
               view === "pricing"
-                ? "border-[#111111] text-[#111111]"
-                : "border-transparent text-[#737373] hover:text-[#111111]"
+                ? "border-[#E63B1F] text-[#151310]"
+                : "border-transparent text-[#8A857B] hover:text-[#151310]"
             }`}
           >
             {tabLabels.pricing[lang]}
@@ -77,10 +77,10 @@ export default function PreviewPopup({
             id="pvTabFeedback"
             aria-selected={view === "feedback"}
             onClick={() => onSelect("feedback")}
-            className={`border-b pb-0.5 transition-colors ${
+            className={`border-b-2 pb-1 font-medium transition-colors ${
               view === "feedback"
-                ? "border-[#111111] text-[#111111]"
-                : "border-transparent text-[#737373] hover:text-[#111111]"
+                ? "border-[#E63B1F] text-[#151310]"
+                : "border-transparent text-[#8A857B] hover:text-[#151310]"
             }`}
           >
             {tabLabels.feedback[lang]}
@@ -91,7 +91,7 @@ export default function PreviewPopup({
           onClick={onClose}
           aria-label={t.close[lang]}
           title={t.close[lang]}
-          className="rounded-none px-1.5 py-0.5 text-[15px] leading-none text-[#525252] transition-colors hover:bg-[#111111] hover:text-white"
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[17px] leading-none text-[#5C574F] transition-colors hover:bg-[#151310] hover:text-white"
         >
           ×
         </button>
@@ -100,7 +100,7 @@ export default function PreviewPopup({
       <div
         role="tabpanel"
         aria-labelledby={view === "pricing" ? "pvTabPricing" : "pvTabFeedback"}
-        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-10 pt-5"
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-12 pt-2"
       >
         {view === "pricing" ? <PricingInfo work={work} lang={lang} /> : <Feedback work={work} lang={lang} />}
       </div>
@@ -146,11 +146,11 @@ function Feedback({ work, lang }: { work: Work; lang: Lang }) {
   if (status === "sent") {
     return (
       <div role="status">
-        <p className="text-[16px] font-medium text-[#111111]">{f.sentTitle[lang]}</p>
-        <p className="mt-2.5 text-[13.5px] leading-[1.48] text-[#525252]">{f.sentText[lang]}</p>
+        <p className="text-[18px] font-semibold text-[#151310]">{f.sentTitle[lang]}</p>
+        <p className="mt-3 text-[15px] leading-[1.55] text-[#5C574F]">{f.sentText[lang]}</p>
         <button
           type="button"
-          className={`${linkClass} mt-5 text-[13px]`}
+          className={`${linkClass} mt-5 text-[15px]`}
           onClick={() => {
             setValues({ message: "", name: values.name, contact: values.contact, website: "" });
             setStatus("idle");
@@ -165,12 +165,12 @@ function Feedback({ work, lang }: { work: Work; lang: Lang }) {
   if (status === "failed") {
     return (
       <div role="alert">
-        <p className="text-[16px] font-medium text-[#111111]">{f.failTitle[lang]}</p>
-        <p className="mt-2.5 text-[13.5px] leading-[1.48] text-[#525252]">{f.failText[lang]}</p>
-        <pre className="mt-4 whitespace-pre-wrap rounded-none border border-[rgba(17,17,17,0.14)] bg-white p-3 font-sans text-[13px] leading-[1.48] text-[#111111]">
+        <p className="text-[18px] font-semibold text-[#151310]">{f.failTitle[lang]}</p>
+        <p className="mt-3 text-[15px] leading-[1.55] text-[#5C574F]">{f.failText[lang]}</p>
+        <pre className="mt-4 whitespace-pre-wrap rounded-[10px] border border-[rgba(21,19,16,0.14)] bg-white p-4 font-sans text-[14.5px] leading-[1.55] text-[#151310]">
           {plainText}
         </pre>
-        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-[13px]">
+        <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 text-[15px]">
           <a
             href={`${profile.telegramUrl}?text=${encodeURIComponent(plainText)}`}
             target="_blank"
@@ -185,7 +185,7 @@ function Feedback({ work, lang }: { work: Work; lang: Lang }) {
           >
             {form.viaEmail[lang]}
           </a>
-          <button type="button" onClick={() => setStatus("idle")} className="text-[#737373] hover:text-[#111111]">
+          <button type="button" onClick={() => setStatus("idle")} className="text-[#8A857B] hover:text-[#151310]">
             {form.back[lang]}
           </button>
         </div>
@@ -194,10 +194,10 @@ function Feedback({ work, lang }: { work: Work; lang: Lang }) {
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-4">
-      <p className="m-0 text-[13.5px] leading-[1.48] text-[#525252]">{f.lead[lang]}</p>
+    <form onSubmit={submit} className="grid gap-5">
+      <p className="m-0 text-[15px] leading-[1.55] text-[#5C574F]">{f.lead[lang]}</p>
 
-      <label className="grid gap-0 text-[12.5px] text-[#111111]">
+      <label className="grid gap-0 text-[15px] font-medium text-[#151310]">
         <span>
           {f.message[lang]} <span aria-hidden="true">*</span>
         </span>
@@ -212,16 +212,16 @@ function Feedback({ work, lang }: { work: Work; lang: Lang }) {
         />
       </label>
 
-      <label className="grid gap-0 text-[12.5px] text-[#111111]">
+      <label className="grid gap-0 text-[15px] font-medium text-[#151310]">
         <span>
-          {f.name[lang]} <span className="text-[#737373]">· {f.optional[lang]}</span>
+          {f.name[lang]} <span className="text-[#8A857B]">· {f.optional[lang]}</span>
         </span>
         <input maxLength={120} autoComplete="name" value={values.name} onChange={set("name")} className={fieldClass} />
       </label>
 
-      <label className="grid gap-0 text-[12.5px] text-[#111111]">
+      <label className="grid gap-0 text-[15px] font-medium text-[#151310]">
         <span>
-          {f.contact[lang]} <span className="text-[#737373]">· {f.optional[lang]}</span>
+          {f.contact[lang]} <span className="text-[#8A857B]">· {f.optional[lang]}</span>
         </span>
         <input
           maxLength={120}
@@ -244,13 +244,13 @@ function Feedback({ work, lang }: { work: Work; lang: Lang }) {
         aria-hidden="true"
       />
 
-      <label className="flex cursor-pointer items-start gap-2 text-[12px] leading-[1.35] text-[#525252]">
+      <label className="flex cursor-pointer items-start gap-2.5 text-[14px] leading-[1.5] text-[#5C574F]">
         <input
           type="checkbox"
           required
           checked={consent}
           onChange={(e) => setConsent(e.target.checked)}
-          className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded-none accent-[#111111]"
+          className="mt-1 h-4 w-4 shrink-0 accent-[#E63B1F]"
         />
         <span>
           {form.consentBefore[lang]}
@@ -297,7 +297,7 @@ function PricingInfo({ work, lang }: { work: Work; lang: Lang }) {
           {pricing.timeline && (
             <>
               <p className="est-custom-sub">{p.timelineLabel[lang]}</p>
-              <p className="m-0 text-[13.5px] leading-[1.4] text-[#111111]">{pricing.timeline[lang]}</p>
+              <p className="m-0 text-[15.5px] leading-[1.5] text-[#151310]">{pricing.timeline[lang]}</p>
             </>
           )}
           <p className="est-custom-sub">{p.includesLabel[lang]}</p>
@@ -319,7 +319,7 @@ function PricingInfo({ work, lang }: { work: Work; lang: Lang }) {
         </>
       )}
 
-      {/* Off-axis arthaus ledger: steps, 1/3 prepayment table, official self-employed details, domain note */}
+      {/* Steps, 1/3 prepayment table, official self-employed details, domain note - plain prose now */}
       <div className="est-ledger">
         <p className="est-ledger-title">{p.stepsLabel[lang]}</p>
         <ol className="est-steps">
@@ -361,9 +361,9 @@ function PricingInfo({ work, lang }: { work: Work; lang: Lang }) {
         </a>
       </div>
 
-      <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-[rgba(17,17,17,0.14)] pt-3 text-[12px] text-[#737373]">
+      <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-[rgba(21,19,16,0.14)] pt-4 text-[14.5px] text-[#8A857B]">
         {legalLinks.slice(0, 2).map((item) => (
-          <a key={item.href} href={item.href} target="_blank" className={`${linkClass} !text-[#737373] hover:!text-[#111111]`}>
+          <a key={item.href} href={item.href} target="_blank" className={`${linkClass} !text-[#8A857B] hover:!text-[#151310]`}>
             {item.label[lang]}
           </a>
         ))}

@@ -143,8 +143,8 @@ export const hero = {
     en: "Ivan Bogush · websites, content, acquisition",
   } as L,
   title: {
-    ru: "Помогаю небольшим проектам находить клиентов - и считаю, что сработало",
-    en: "I help small projects find customers - and measure what worked",
+    ru: "Помогаю небольшим проектам находить клиентов — и считаю, что сработало",
+    en: "I help small projects find customers — and measure what worked",
   } as L,
   lead: {
     ru: "Делаю сайт, контент и каналы привлечения как одну систему: человек узнаёт о вас, понимает, чем вы полезны, и записывается или платит. Сначала проверяю всё на собственном продукте: у Trouvère больше 100 платящих подписчиков без платной рекламы.",

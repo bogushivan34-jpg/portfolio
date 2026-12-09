@@ -182,10 +182,10 @@ const Cart = forwardRef<
                     >
                       <Glyph id={item.id} />
                     </span>
-                    <span className="min-w-0 flex-1 text-[15px] font-medium leading-snug text-ink">{item.title[lang]}</span>
+                    <span className="min-w-0 flex-1 text-[15.5px] font-medium leading-snug text-ink">{item.title[lang]}</span>
                     <button
                       type="button"
-                      className="text-[14px] text-muted transition-colors hover:text-ink"
+                      className="text-[15px] text-muted transition-colors hover:text-ink"
                       onClick={() => onRemove(item.id)}
                       aria-label={`${t.cart.remove[lang]}: ${item.title[lang]}`}
                     >
@@ -194,7 +194,7 @@ const Cart = forwardRef<
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-[14px] leading-[1.5] text-muted">{t.cart.note[lang]}</p>
+              <p className="mt-3 text-[15px] leading-[1.55] text-muted">{t.cart.note[lang]}</p>
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
                 <a
                   href={`${profile.telegramUrl}?text=${encodeURIComponent(message)}`}

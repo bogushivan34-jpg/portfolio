@@ -147,9 +147,10 @@ export default function Contact({ lang }: { lang: Lang }) {
         <span className="section-meta">{contact.orDirect[lang]}</span>
       </header>
 
-      <p className="contact-lead">{contact.lead[lang]}</p>
+      <div className="contact-layout">
+        <p className="contact-lead">{contact.lead[lang]}</p>
 
-      <div className="contact-side">
+        <div className="contact-side">
         <dl className="contact-dl">
           <div className="contact-row">
             <dt>{contact.telegramLabel[lang]}</dt>
@@ -193,10 +194,11 @@ export default function Contact({ lang }: { lang: Lang }) {
           </div>
         </dl>
 
-        <details ref={detailsRef} className="contact-disclosure" onToggle={handleToggle}>
-          <summary ref={summaryRef}>{contact.formToggle[lang]}</summary>
-          <ContactForm lang={lang} />
-        </details>
+          <details ref={detailsRef} className="contact-disclosure" onToggle={handleToggle}>
+            <summary ref={summaryRef}>{contact.formToggle[lang]}</summary>
+            <ContactForm lang={lang} />
+          </details>
+        </div>
       </div>
     </section>
   );

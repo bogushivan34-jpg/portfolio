@@ -9,31 +9,36 @@ export default function About({ lang }: { lang: Lang }) {
         <span className="section-meta">{profile.location[lang]}</span>
       </header>
 
-      <figure className="about-media">
-        <Picture
-          src={profile.portrait}
-          alt={profile.name[lang]}
-          width={912}
-          height={1164}
-          sizes="(max-width: 780px) 240px, 380px"
-        />
-      </figure>
+      <div className="about-layout">
+        <figure className="about-media">
+          <Picture
+            src={profile.portrait}
+            alt={profile.name[lang]}
+            width={912}
+            height={1164}
+            sizes="(max-width: 900px) 260px, 340px"
+          />
+          <figcaption>
+            {profile.name[lang]} · {profile.location[lang]}
+          </figcaption>
+        </figure>
 
-      <div className="about-body">
-        <div className="about-bio">
-          {about.bio.map((p, idx) => (
-            <p key={idx}>{p[lang]}</p>
-          ))}
+        <div className="about-body">
+          <div className="about-bio">
+            {about.bio.map((p, idx) => (
+              <p key={idx}>{p[lang]}</p>
+            ))}
+          </div>
+
+          <dl className="facts-dl">
+            {about.facts.map((fact, idx) => (
+              <div key={idx} className="facts-row">
+                <dt>{fact.label[lang]}</dt>
+                <dd>{fact.value[lang]}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-
-        <dl className="facts-dl">
-          {about.facts.map((fact, idx) => (
-            <div key={idx} className="facts-row">
-              <dt>{fact.label[lang]}</dt>
-              <dd>{fact.value[lang]}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

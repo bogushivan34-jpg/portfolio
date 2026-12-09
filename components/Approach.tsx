@@ -11,8 +11,13 @@ export default function Approach({ lang }: { lang: Lang }) {
       <dl className="approach-list">
         {approach.items.map((item, idx) => (
           <div key={idx} className="approach-row">
-            <dt>{item.title[lang]}</dt>
-            <dd>{item.text[lang]}</dd>
+            <span className="approach-num" aria-hidden="true">
+              {idx + 1}.
+            </span>
+            <div>
+              <dt>{item.title[lang]}</dt>
+              <dd>{item.text[lang]}</dd>
+            </div>
           </div>
         ))}
       </dl>

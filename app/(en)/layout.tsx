@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "../globals.css";
 
+/* The studio type is self-hosted (see app/(ru)/layout.tsx and app/globals.css). */
+
 /*
  * The English pages (/en/, /en/services/): the same site in English, as real pages rather than a query
  * parameter. Before, the English text was swapped in by a script, so a crawler saw Russian in every English

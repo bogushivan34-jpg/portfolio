@@ -7,16 +7,16 @@
   display: inline;
 }
 
-/* The term: dotted underline that becomes solid #111111 on hover/open */
+/* The term: dotted underline that becomes solid #151310 on hover/open */
 .hint-term {
   font: inherit;
-  color: #111111;
+  color: #151310;
   padding: 0;
   cursor: help;
   text-decoration: underline dotted;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-color: rgba(17, 17, 17, 0.42);
+  text-decoration-color: rgba(21, 19, 16, 0.42);
   transition: text-decoration-color 140ms ease-out;
   /* how long a hover lasts before the hint opens, and how long it stays after the pointer leaves */
   --interest-delay-start: 0.15s;
@@ -29,23 +29,23 @@
 .hint-term[aria-expanded="true"],
 .hint-term:is(:interest-source, .interest-source) {
   text-decoration-style: solid;
-  text-decoration-color: #111111;
+  text-decoration-color: #151310;
 }
 
-/* The hint: inverted ink print slip (#111111 bg, #ffffff text, 0px radius, zero shadow).
+/* The hint: inverted ink print slip (#151310 bg, #ffffff text, 0px radius, zero shadow).
    `display` is left to the browser, which hides a closed popover. */
 .hint-pop {
   width: max-content;
   max-width: min(270px, calc(100vw - 24px));
-  padding: 10px 12px;
-  border: 1px solid #111111;
+  padding: 14px 16px;
+  border: 1px solid #151310;
   outline: 1px solid #ffffff;
-  border-radius: 0;
-  background: #111111;
+  border-radius: 10px;
+  background: #151310;
   color: #ffffff;
-  font-size: 12px;
+  font-size: 14.5px;
   font-weight: 400;
-  line-height: 1.32;
+  line-height: 1.5;
   letter-spacing: 0;
   text-align: left;
   text-transform: none;
@@ -63,12 +63,12 @@
 
 .hint-title {
   display: block;
-  margin-bottom: 3px;
-  font-size: 11px;
-  font-weight: 400;
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 540;
   letter-spacing: 0;
   text-transform: none;
-  color: #a3a3a3;
+  color: #B6B1A8;
 }
 
 /* open (":is" forgives the selector a browser doesn't know; data-open is the no-popover fallback's state) */
