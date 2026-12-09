@@ -13,8 +13,8 @@ import { Lang, contact, legalLinks, profile } from "@/data/content";
  *
  * Adaptations for this site, so it stays measured and calm:
  * - no pill, no border, no button box: the toggle stays the plain underlined summary line;
- *   the ink lives in a layer behind the text, sized from the real summary box (x from the
- *   measured width and the anchor at the right end), rebuilt on resize and font load. No 460.
+ *   the ink lives in a layer behind the text, sized from the real summary box with the anchor
+ *   centred on the "+" glyph (measured from the label box), rebuilt on resize/font load. No 460.
  * - the label's colour flips to white only while the flood covers it (flood > 0.55), driven
  *   from the same loop; the "+" is ordinary text and is never animated or orbited.
  * - one rAF loop, only while the toggle is visible; reduced motion gets a resting anchor disc
@@ -79,7 +79,17 @@ export default function Contact({ lang }: { lang: Lang }) {
       if (!w) return;
       const prevAx = s.ax || w - INK_PAD - ANCHOR_R;
       s.w = w;
-      s.ax = w - INK_PAD - ANCHOR_R;
+      // centre the anchor drop on the "+" glyph itself (its ::after box), not the box edge:
+      // the study centres it on the plus, and the plus is inset from the right edge by the gap
+      const labelEl = labelRef.current;
+      let ax = w - INK_PAD - ANCHOR_R;
+      if (labelEl) {
+        const sr = summary.getBoundingClientRect();
+        const lr = labelEl.getBoundingClientRect();
+        const plusW = 16;
+        ax = Math.round(lr.right - sr.left) + 10 + plusW / 2;
+      }
+      s.ax = Math.min(Math.max(ax, ANCHOR_R), w - ANCHOR_R);
       s.ay = BOX_H / 2;
       // keep the cursor drop where it was, proportionally
       if (s.mx) {
