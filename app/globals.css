@@ -745,26 +745,28 @@ figcaption {
   margin-bottom: 96px;
 }
 
-/* Living vermilion ink behind the form toggle (components/Contact.tsx): a gooey metaball layer
-   centred on the anchor at the end of the line; on hover/open it floods left under the words.
-   The summary keeps its plain underline at rest - the ink rises over it. The "+" (::after,
-   below) is never animated. */
+/* Living vermilion ink on the form toggle (components/Contact.tsx), copied from the «РТУТЬ»
+   reference with only the fonts changed: Inter Tight for the label (Spectral italic for
+   «через форму», as Cormorant was in the ref). The red anchor disc sits UNDER the white "+";
+   satellites orbit it; on hover/open the ink floods left across the words. */
 .ink-summary {
   position: relative;
   min-height: 68px;
   align-items: center;
   padding: 10px 0;
   margin: -10px 0;
+  text-decoration: none;
 }
 
 .ink-svg {
   position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  height: 68px;
-  overflow: visible;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  top: -12px;
+  left: -12px;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .ink-group {
@@ -773,12 +775,48 @@ figcaption {
 
 .ink-label {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--ink);
   transition: color 0.32s ease;
 }
 
+.ink-label em {
+  font-family: "Spectral", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: normal;
+}
+
+.ink-plusbox {
+  position: relative;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-left: 16px;
+}
+
+.ink-plus {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-disclosure[open] .ink-plus {
+  transform: rotate(45deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .ink-label {
+  .ink-label,
+  .ink-plus {
     transition: none;
   }
 }
@@ -861,9 +899,14 @@ figcaption {
   transition: text-decoration-color 140ms ease;
 }
 
-/* the ink floods over the underline on hover: keep the line quiet underneath */
+/* copied from the reference: no CSS underline on this toggle - the ink IS the affordance,
+   and the resting anchor disc under the white "+" is its resting state */
 .contact-disclosure summary.ink-summary {
-  text-decoration-thickness: 1px;
+  text-decoration: none;
+}
+
+.contact-disclosure summary.ink-summary::after {
+  content: none;
 }
 
 .contact-disclosure summary:hover {

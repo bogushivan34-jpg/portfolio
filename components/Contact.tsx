@@ -5,20 +5,17 @@ import ContactForm from "@/components/ContactForm";
 import { Lang, contact, legalLinks, profile } from "@/data/content";
 
 /*
- * The form toggle carries living vermilion ink instead of a button shell (adapted from the
- * "04 / «РТУТЬ» — Living Vermilion Ink Metaballs" study Ivan picked): a red anchor drop sits at
- * the end of the line, three satellite droplets orbit it restlessly, and on hover (or while the
- * form is open) the ink floods leftwards across the words in gooey metaballs — the label turns
- * white over the flood, then settles back when the pointer leaves.
+ * The form toggle carries living vermilion ink, copied from the "04 / «РТУТЬ»" reference with
+ * only the fonts changed (Inter Tight + Spectral italic here; Inter + Cormorant there): a red
+ * anchor drop sits under the white "+" at the end of the line, three satellite droplets orbit
+ * it restlessly, and on hover (or while the form is open) the ink floods leftwards across the
+ * words in gooey metaballs — the label turns white over the flood, the "+" rotates 45deg when
+ * open, then everything settles back when the pointer leaves.
  *
- * Adaptations for this site, so it stays measured and calm:
- * - no pill, no border, no button box: the toggle stays the plain underlined summary line;
- *   the ink lives in a layer behind the text, sized from the real summary box with the anchor
- *   centred on the "+" glyph (measured from the label box), rebuilt on resize/font load. No 460.
- * - the label's colour flips to white only while the flood covers it (flood > 0.55), driven
- *   from the same loop; the "+" is ordinary text and is never animated or orbited.
- * - one rAF loop, only while the toggle is visible; reduced motion gets a resting anchor disc
- *   and no flood. The goo filter is local to this SVG (filter id "vermilion-goo").
+ * The only structural change from the reference: the study's pill border and 68px button box are
+ * dropped, so the ink sits in a layer over the plain summary line instead of inside a capsule.
+ * Geometry is measured from the real summary box (anchor centred on the 34px plus box), rebuilt
+ * on resize/font load. One rAF loop, only while visible; reduced motion gets the resting disc.
  */
 
 const INK_PAD = 12;
@@ -79,15 +76,14 @@ export default function Contact({ lang }: { lang: Lang }) {
       if (!w) return;
       const prevAx = s.ax || w - INK_PAD - ANCHOR_R;
       s.w = w;
-      // centre the anchor drop on the "+" glyph itself (its ::after box), not the box edge:
-      // the study centres it on the plus, and the plus is inset from the right edge by the gap
-      const labelEl = labelRef.current;
+      // centre the anchor drop on the "+" box (the ref's 410 in a 460-wide pill, i.e. the
+      // 34px plus box centred 17px from its right edge) - measured, not guessed
+      const plusEl = summary.querySelector<HTMLElement>(".ink-plusbox");
       let ax = w - INK_PAD - ANCHOR_R;
-      if (labelEl) {
+      if (plusEl) {
         const sr = summary.getBoundingClientRect();
-        const lr = labelEl.getBoundingClientRect();
-        const plusW = 16;
-        ax = Math.round(lr.right - sr.left) + 10 + plusW / 2;
+        const pr = plusEl.getBoundingClientRect();
+        ax = Math.round(pr.left - sr.left + pr.width / 2);
       }
       s.ax = Math.min(Math.max(ax, ANCHOR_R), w - ANCHOR_R);
       s.ay = BOX_H / 2;
@@ -280,7 +276,7 @@ export default function Contact({ lang }: { lang: Lang }) {
             <summary ref={summaryRef} className="ink-summary">
               <svg ref={svgRef} className="ink-svg" aria-hidden="true" focusable="false">
                 <defs>
-                  <filter id="vermilion-goo" x="-40%" y="-40%" width="180%" height="180%">
+                  <filter id="vermilion-goo">
                     <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur" />
                     <feColorMatrix
                       in="blur"
@@ -304,7 +300,10 @@ export default function Contact({ lang }: { lang: Lang }) {
               </svg>
               <span className="visually-hidden">{label}</span>
               <span className="ink-label" ref={labelRef} aria-hidden="true">
-                {label}
+                Оставить заявку <em>через форму</em>
+              </span>
+              <span className="ink-plusbox" aria-hidden="true">
+                <span className="ink-plus">+</span>
               </span>
             </summary>
             <ContactForm lang={lang} />
