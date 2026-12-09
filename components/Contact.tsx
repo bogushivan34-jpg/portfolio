@@ -5,43 +5,54 @@ import ContactForm from "@/components/ContactForm";
 import { Lang, contact, legalLinks, profile } from "@/data/content";
 
 /*
- * The form toggle carries a plucked string instead of the old hopping rectangle (adapted from the
- * "03 / Plucked String" study Ivan picked): a 1.5px rule under the words with a small node that
- * follows the pointer while hovering, turns accent-red under tension, and springs back with a
- * damped oscillation when released or clicked. Letters near the cursor lift and tint.
+ * The form toggle carries living vermilion ink instead of a button shell (adapted from the
+ * "04 / «РТУТЬ» — Living Vermilion Ink Metaballs" study Ivan picked): a red anchor drop sits at
+ * the end of the line, three satellite droplets orbit it restlessly, and on hover (or while the
+ * form is open) the ink floods leftwards across the words in gooey metaballs — the label turns
+ * white over the flood, then settles back when the pointer leaves.
  *
- * Two adaptations from the study, for this site:
- * - measured, not fixed: the SVG viewBox is the real summary box (width from the inline-flex
- *   summary, height 60 with the string line at y=30), rebuilt on resize and font load. No 780.
- * - calm by default: no endless idle pings, no mono hint, no blinking diamond. The string rests
- *   as a plain ink rule (the underline's job) and only speaks when touched. The "+" stays a
- *   plain part of the line and is never animated.
- * Reduced motion: no rAF loop at all - the string is a static rule and hover does nothing.
+ * Adaptations for this site, so it stays measured and calm:
+ * - no pill, no border, no button box: the toggle stays the plain underlined summary line;
+ *   the ink lives in a layer behind the text, sized from the real summary box (x from the
+ *   measured width and the anchor at the right end), rebuilt on resize and font load. No 460.
+ * - the label's colour flips to white only while the flood covers it (flood > 0.55), driven
+ *   from the same loop; the "+" is ordinary text and is never animated or orbited.
+ * - one rAF loop, only while the toggle is visible; reduced motion gets a resting anchor disc
+ *   and no flood. The goo filter is local to this SVG (filter id "vermilion-goo").
  */
 
-const STRING_H = 60;
-const STRING_Y = 30;
-const STIFFNESS = 0.24;
-const DAMPING = 0.87;
-const MAX_PULL = 26;
-const PULSE_MS = 2800;
+const INK_PAD = 12;
+const BOX_H = 68;
+const ANCHOR_R = 19;
+const ORBIT = [
+  { r: 9, orbit: 24, speed: 1.3, yAmp: 18, ySpeed: 1.7 },
+  { r: 7, orbit: 18, speed: -1.1, yAmp: 20, ySpeed: 1.4 },
+  { r: 6, orbit: 30, speed: 0.8, yAmp: 16, ySpeed: -1.2 },
+];
+const FLOOD_SURGE = [120, 255, 375];
+const FLOOD_R = [58, 64, 66];
 
 export default function Contact({ lang }: { lang: Lang }) {
   const ru = lang === "ru";
   const summaryRef = useRef<HTMLElement>(null);
   const detailsRef = useRef<HTMLDetailsElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
-  const pathRef = useRef<SVGPathElement>(null);
-  const nodeRef = useRef<SVGCircleElement>(null);
+  const anchorRef = useRef<SVGCircleElement>(null);
+  const satRefs = [useRef<SVGCircleElement>(null), useRef<SVGCircleElement>(null), useRef<SVGCircleElement>(null)];
+  const floodRefs = [useRef<SVGCircleElement>(null), useRef<SVGCircleElement>(null), useRef<SVGCircleElement>(null)];
   const labelRef = useRef<HTMLSpanElement>(null);
   const stateRef = useRef({
     w: 0,
+    ax: 0,
+    ay: BOX_H / 2,
+    mx: 0,
+    my: BOX_H / 2,
     cx: 0,
-    cy: STRING_Y,
-    velY: 0,
-    dragging: false,
+    cy: BOX_H / 2,
+    hovered: false,
+    flood: 0,
+    t: 0,
     raf: 0,
-    lastPulse: 0,
     running: false,
     visible: false,
   });
@@ -49,23 +60,40 @@ export default function Contact({ lang }: { lang: Lang }) {
   useEffect(() => {
     const summary = summaryRef.current;
     const svg = svgRef.current;
-    const path = pathRef.current;
-    const node = nodeRef.current;
-    if (!summary || !svg || !path || !node) return;
+    const anchor = anchorRef.current;
+    const sats = satRefs.map((r) => r.current);
+    const floods = floodRefs.map((r) => r.current);
+    if (!summary || !svg || !anchor || sats.some((s) => !s) || floods.some((f) => !f)) return;
     const s = stateRef.current;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const setCircle = (c: SVGCircleElement | null, x: number, y: number, r: number) => {
+      if (!c) return;
+      c.setAttribute("cx", x.toFixed(1));
+      c.setAttribute("cy", y.toFixed(1));
+      c.setAttribute("r", r.toFixed(1));
+    };
 
     const measure = () => {
       const w = Math.round(summary.getBoundingClientRect().width);
       if (!w) return;
+      const prevAx = s.ax || w - INK_PAD - ANCHOR_R;
       s.w = w;
-      s.cx = Math.min(Math.max(s.cx || w / 2, 0), w);
-      svg.setAttribute("viewBox", `0 0 ${w} ${STRING_H}`);
-      svg.setAttribute("width", String(w));
-      svg.setAttribute("height", String(STRING_H));
-      path.setAttribute("d", `M 0 ${STRING_Y} Q ${s.cx.toFixed(1)} ${s.cy.toFixed(1)} ${w} ${STRING_Y}`);
-      node.setAttribute("cx", s.cx.toFixed(1));
-      node.setAttribute("cy", (STRING_Y + (s.cy - STRING_Y) * 0.5).toFixed(1));
+      s.ax = w - INK_PAD - ANCHOR_R;
+      s.ay = BOX_H / 2;
+      // keep the cursor drop where it was, proportionally
+      if (s.mx) {
+        const ratio = prevAx ? s.mx / prevAx : 1;
+        s.mx = s.ax * ratio;
+      } else {
+        s.mx = s.ax;
+        s.cx = s.ax;
+      }
+      svg.setAttribute("viewBox", `0 0 ${w + INK_PAD * 2} ${BOX_H}`);
+      svg.setAttribute("width", String(w + INK_PAD * 2));
+      svg.setAttribute("height", String(BOX_H));
+      svg.style.left = `-${INK_PAD}px`;
+      setCircle(anchor, s.ax + INK_PAD, s.ay, ANCHOR_R);
     };
     measure();
 
@@ -82,6 +110,9 @@ export default function Contact({ lang }: { lang: Lang }) {
     window.addEventListener("resize", onResize);
 
     if (reduce) {
+      // resting anchor only: no satellites, no flood, no loop
+      sats.forEach((c) => c?.setAttribute("r", "0"));
+      floods.forEach((c) => c?.setAttribute("r", "0"));
       return () => {
         window.removeEventListener("resize", onResize);
         window.clearTimeout(resizeTimer);
@@ -94,41 +125,44 @@ export default function Contact({ lang }: { lang: Lang }) {
       s.raf = requestAnimationFrame(tick);
     };
 
-    const tick = (t: number) => {
-      const w = s.w;
-      if (!w) {
-        s.running = false;
-        return;
-      }
+    const tick = () => {
+      s.t += 0.032;
+      const open = detailsRef.current?.open ?? false;
+      const target = s.hovered || open ? 1 : 0;
+      s.flood += (target - s.flood) * 0.085;
+      const flood = s.flood;
+      const ax = s.ax + INK_PAD;
+      const ay = s.ay;
 
-      // one gentle seismograph ping every PULSE_MS while untouched, at rest, and the form is closed
-      const formOpen = detailsRef.current?.open ?? false;
-      if (!formOpen && !s.dragging && Math.abs(s.cy - STRING_Y) < 0.2 && Math.abs(s.velY) < 0.2 && t - s.lastPulse > PULSE_MS) {
-        s.lastPulse = t;
-        s.cx = w * (0.31 + Math.random() * 0.38);
-        s.velY = (Math.random() > 0.5 ? 1 : -1) * 5.2;
-      }
+      // cursor mercury drop, smoothed toward the pointer (parks at the anchor when idle)
+      const tx = s.hovered ? s.mx + INK_PAD : ax;
+      const ty = s.hovered ? s.my : ay;
+      s.cx += (tx - s.cx) * 0.14;
+      s.cy += (ty - s.cy) * 0.14;
 
-      if (!s.dragging) {
-        const force = (STRING_Y - s.cy) * STIFFNESS;
-        s.velY = (s.velY + force) * DAMPING;
-        s.cy += s.velY;
-        if (Math.abs(s.cy - STRING_Y) < 0.05 && Math.abs(s.velY) < 0.05) {
-          s.cy = STRING_Y;
-          s.velY = 0;
-        }
-      }
+      ORBIT.forEach((o, i) => {
+        const reach = o.orbit + flood * (40 + i * 45);
+        const x = ax + Math.cos(s.t * o.speed + i * 2.1) * reach;
+        const y = ay + Math.sin(s.t * o.ySpeed + i) * o.yAmp;
+        setCircle(sats[i], x, y, o.r + flood * (26 + i * 2));
+      });
 
-      const energy = Math.min(1, Math.abs(s.cy - STRING_Y) / 14);
-      path.setAttribute("d", `M 0 ${STRING_Y} Q ${s.cx.toFixed(1)} ${s.cy.toFixed(1)} ${w} ${STRING_Y}`);
-      // style, not the stroke attribute: var() only resolves through CSSOM
-      path.style.stroke = energy > 0.22 ? "var(--accent)" : "var(--ink)";
-      node.setAttribute("cx", s.cx.toFixed(1));
-      node.setAttribute("cy", (STRING_Y + (s.cy - STRING_Y) * 0.5).toFixed(1));
-      node.setAttribute("opacity", energy > 0.05 ? "1" : "0");
+      setCircle(anchor, ax, ay, ANCHOR_R - 0.5 + Math.sin(s.t * 2.2) * 1.2 + flood * 44);
 
-      // the loop lives only while the toggle is on screen (see the observer below):
-      // off-screen it stops, so an idle page costs no frames
+      FLOOD_SURGE.forEach((surge, i) => {
+        const x = ax - flood * surge;
+        const y = ay + Math.sin(s.t * (2 - i * 0.25) + i) * 5;
+        setCircle(floods[i], x, y, 8 + flood * FLOOD_R[i]);
+      });
+
+      // cursor drop: only materialises once the ink is flooding
+      const cur = svg.querySelector<SVGCircleElement>(".ink-cursor");
+      setCircle(cur, s.hovered ? s.cx : ax, s.hovered ? s.cy : ay, flood * 36);
+
+      // label goes white only when the flood actually covers it
+      const label = labelRef.current;
+      if (label) label.style.color = flood > 0.55 ? "#ffffff" : "";
+
       if (s.visible) {
         s.raf = requestAnimationFrame(tick);
       } else {
@@ -136,65 +170,27 @@ export default function Contact({ lang }: { lang: Lang }) {
       }
     };
 
-    const clearLetters = () => {
-      const label = labelRef.current;
-      if (!label) return;
-      label.querySelectorAll<HTMLElement>(".pluck-char").forEach((c) => {
-        c.style.transform = "";
-        c.style.color = "";
-      });
-    };
-
     const onMove = (e: PointerEvent) => {
       const r = summary.getBoundingClientRect();
       if (!r.width) return;
-      const nx = ((e.clientX - r.left) / r.width) * s.w;
-      const ny = ((e.clientY - r.top) / r.height - 0.5) * 44;
-      s.cx = Math.max(0, Math.min(s.w, nx));
-      s.cy = STRING_Y + Math.max(-MAX_PULL, Math.min(MAX_PULL, ny));
-      s.velY = 0;
-      s.dragging = true;
-      start();
-
-      const label = labelRef.current;
-      if (label) {
-        label.querySelectorAll<HTMLElement>(".pluck-char").forEach((c) => {
-          const cr = c.getBoundingClientRect();
-          const dist = Math.abs(e.clientX - (cr.left + cr.width / 2));
-          const lift = Math.max(0, 1 - dist / 95);
-          c.style.transform = `translateY(${(-lift * 5).toFixed(1)}px) skewX(${(-lift * 10).toFixed(1)}deg)`;
-          c.style.color = lift > 0.55 ? "var(--accent)" : "";
-        });
-      }
-    };
-
-    const release = (impulse = 0) => {
-      s.dragging = false;
-      s.velY += impulse;
-      clearLetters();
+      s.mx = ((e.clientX - r.left) / r.width) * s.w;
+      s.my = ((e.clientY - r.top) / r.height) * BOX_H;
+      s.hovered = true;
       start();
     };
-
-    const onLeave = () => release(0);
-    const onClick = () => {
-      s.cx = s.w * 0.5;
-      s.cy = STRING_Y + MAX_PULL;
-      release(-12);
+    const onLeave = () => {
+      s.hovered = false;
+      start();
     };
 
     summary.addEventListener("pointermove", onMove);
     summary.addEventListener("pointerleave", onLeave);
-    summary.addEventListener("click", onClick);
     start();
 
-    // run the spring only while the toggle is visible; a pulse is due on every entry
     const io = new IntersectionObserver(
       (entries) => {
         s.visible = entries.some((e) => e.isIntersecting);
-        if (s.visible) {
-          s.lastPulse = performance.now() - PULSE_MS + 300;
-          start();
-        }
+        if (s.visible) start();
       },
       { threshold: 0.2 },
     );
@@ -204,21 +200,17 @@ export default function Contact({ lang }: { lang: Lang }) {
       io.disconnect();
       summary.removeEventListener("pointermove", onMove);
       summary.removeEventListener("pointerleave", onLeave);
-      summary.removeEventListener("click", onClick);
       window.removeEventListener("resize", onResize);
       window.clearTimeout(resizeTimer);
       cancelAnimationFrame(s.raf);
       s.running = false;
       void listed;
     };
+    // satRefs/floodRefs are stable refs created above; the effect runs once
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const label = contact.formToggle[lang];
-  const chars = label.split("").map((ch, i) => (
-    <span key={i} className="pluck-char" aria-hidden="true">
-      {ch === " " ? "\u00a0" : ch}
-    </span>
-  ));
 
   return (
     <section id="contact" className="section-block contact-section">
@@ -275,15 +267,35 @@ export default function Contact({ lang }: { lang: Lang }) {
           </dl>
 
           <details ref={detailsRef} className="contact-disclosure">
-            <summary ref={summaryRef} className="pluck-summary">
-              <span className="visually-hidden">{label}</span>
-              <span className="pluck-label" ref={labelRef} aria-hidden="true">
-                {chars}
-              </span>
-              <svg ref={svgRef} className="pluck-string" aria-hidden="true" focusable="false">
-                <path ref={pathRef} className="pluck-path" fill="none" strokeWidth="1.5" />
-                <circle ref={nodeRef} className="pluck-node" r="3.5" opacity="0" />
+            <summary ref={summaryRef} className="ink-summary">
+              <svg ref={svgRef} className="ink-svg" aria-hidden="true" focusable="false">
+                <defs>
+                  <filter id="vermilion-goo" x="-40%" y="-40%" width="180%" height="180%">
+                    <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur" />
+                    <feColorMatrix
+                      in="blur"
+                      mode="matrix"
+                      values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -10"
+                      result="goo"
+                    />
+                    <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+                  </filter>
+                </defs>
+                <g filter="url(#vermilion-goo)" className="ink-group">
+                  <circle ref={anchorRef} className="ink-anchor" />
+                  <circle ref={satRefs[0]} className="ink-sat" />
+                  <circle ref={satRefs[1]} className="ink-sat" />
+                  <circle ref={satRefs[2]} className="ink-sat" />
+                  <circle ref={floodRefs[0]} className="ink-flood" />
+                  <circle ref={floodRefs[1]} className="ink-flood" />
+                  <circle ref={floodRefs[2]} className="ink-flood" />
+                  <circle className="ink-cursor" r="0" />
+                </g>
               </svg>
+              <span className="visually-hidden">{label}</span>
+              <span className="ink-label" ref={labelRef} aria-hidden="true">
+                {label}
+              </span>
             </summary>
             <ContactForm lang={lang} />
           </details>

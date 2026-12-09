@@ -745,43 +745,40 @@ figcaption {
   margin-bottom: 96px;
 }
 
-/* Plucked string under the form toggle (components/Contact.tsx): the rule is the underline at rest,
-   a spring-loaded string under the pointer. The "+" of the summary is ::after below and never moves. */
-.pluck-summary {
+/* Living vermilion ink behind the form toggle (components/Contact.tsx): a gooey metaball layer
+   centred on the anchor at the end of the line; on hover/open it floods left under the words.
+   The summary keeps its plain underline at rest - the ink rises over it. The "+" (::after,
+   below) is never animated. */
+.ink-summary {
   position: relative;
-  padding-bottom: 26px;
-  text-decoration: none !important;
+  min-height: 68px;
+  align-items: center;
+  padding: 10px 0;
+  margin: -10px 0;
 }
 
-.pluck-label {
-  display: inline;
-}
-
-.pluck-char {
-  display: inline-block;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
-  will-change: transform;
-}
-
-.pluck-string {
+.ink-svg {
   position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 68px;
   overflow: visible;
   pointer-events: none;
+  z-index: 0;
 }
 
-.pluck-path {
-  stroke: var(--ink);
-}
-
-.pluck-node {
+.ink-group {
   fill: var(--accent);
 }
 
+.ink-label {
+  position: relative;
+  z-index: 1;
+  transition: color 0.32s ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .pluck-char {
+  .ink-label {
     transition: none;
   }
 }
@@ -864,9 +861,9 @@ figcaption {
   transition: text-decoration-color 140ms ease;
 }
 
-/* the string replaces the underline on the toggle: keep the ::after "+" baseline, drop the CSS line */
-.contact-disclosure summary.pluck-summary {
-  text-decoration: none;
+/* the ink floods over the underline on hover: keep the line quiet underneath */
+.contact-disclosure summary.ink-summary {
+  text-decoration-thickness: 1px;
 }
 
 .contact-disclosure summary:hover {
