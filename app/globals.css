@@ -745,20 +745,45 @@ figcaption {
   margin-bottom: 96px;
 }
 
-.contact-focus-rect {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border: 1px solid var(--accent);
-  border-radius: 0;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 1;
-  transition: opacity 450ms ease;
+/* Plucked string under the form toggle (components/Contact.tsx): the rule is the underline at rest,
+   a spring-loaded string under the pointer. The "+" of the summary is ::after below and never moves. */
+.pluck-summary {
+  position: relative;
+  padding-bottom: 26px;
+  text-decoration: none !important;
 }
 
-.contact-focus-rect[data-fading="true"] {
-  opacity: 0;
+.pluck-label {
+  display: inline;
+}
+
+.pluck-char {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+  will-change: transform;
+}
+
+.pluck-string {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 30px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pluck-path {
+  stroke: var(--ink);
+}
+
+.pluck-node {
+  fill: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pluck-char {
+    transition: none;
+  }
 }
 
 .contact-layout {
@@ -837,6 +862,11 @@ figcaption {
   align-items: baseline;
   gap: 10px;
   transition: text-decoration-color 140ms ease;
+}
+
+/* the string replaces the underline on the toggle: keep the ::after "+" baseline, drop the CSS line */
+.contact-disclosure summary.pluck-summary {
+  text-decoration: none;
 }
 
 .contact-disclosure summary:hover {
